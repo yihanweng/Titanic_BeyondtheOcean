@@ -195,6 +195,137 @@ html[lang="zh-CN"] #page-film .tbo-quote-translation{display:block!important}
 }
 </style>
 
+
+<style id="tbo-v46-restored-scroll-and-hover-motion">
+/* Slightly more cinematic reveals. The existing observer removes .visible after
+   an element exits the viewport, so this plays again on both down- and up-scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .route-page.is-active .reveal {
+    opacity: 0 !important;
+    transform: translate3d(0, 38px, 0) scale(.972) !important;
+    filter: blur(2.5px) !important;
+    transition:
+      opacity .68s cubic-bezier(.2,.72,.2,1),
+      transform .82s cubic-bezier(.2,.72,.2,1),
+      filter .72s ease !important;
+    backface-visibility: hidden;
+    will-change: opacity, transform, filter;
+  }
+  .route-page.is-active .reveal.visible {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+    filter: blur(0) !important;
+  }
+  .route-page.is-active .reveal.delay-1.visible { transition-delay: .07s, .07s, .07s !important; }
+  .route-page.is-active .reveal.delay-2.visible { transition-delay: .14s, .14s, .14s !important; }
+  .route-page.is-active .reveal.delay-3.visible { transition-delay: .21s, .21s, .21s !important; }
+}
+
+/* Restore the original interactive glass-card response without affecting layout,
+   click handlers, character-detail buttons, Spotify embeds or mobile touch. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .editorial-card,
+  .product,
+  .support-card,
+  .media-card,
+  .interaction-panel,
+  .analysis-card,
+  .approach-card,
+  .portal-card,
+  .prompt-card,
+  .glass {
+    transform-style: preserve-3d;
+    transition:
+      transform .34s cubic-bezier(.2,.78,.22,1),
+      box-shadow .34s ease,
+      border-color .3s ease,
+      background-color .3s ease,
+      filter .3s ease !important;
+  }
+
+  .editorial-card:hover,
+  .product:hover,
+  .support-card:hover,
+  .media-card:hover,
+  .interaction-panel:hover,
+  .analysis-card:hover,
+  .approach-card:hover,
+  .portal-card:hover,
+  .prompt-card:hover,
+  .glass:hover,
+  .tilt-target:hover {
+    transform: perspective(1100px)
+      translate3d(0, -6px, 0)
+      rotateX(var(--tilt-y, 0deg))
+      rotateY(var(--tilt-x, 0deg))
+      scale(1.012) !important;
+    border-color: rgba(163, 218, 250, .58) !important;
+    box-shadow:
+      0 22px 54px rgba(0, 0, 0, .30),
+      0 0 0 1px rgba(170, 220, 248, .16),
+      0 0 28px rgba(91, 174, 226, .20),
+      inset 0 1px rgba(255, 255, 255, .16) !important;
+    filter: saturate(1.035);
+  }
+
+  /* Higher specificity lets reveal cards lift after their entrance animation. */
+  .route-page.is-active .reveal.visible.tilt-target:hover {
+    transform: perspective(1100px)
+      translate3d(0, -6px, 0)
+      rotateX(var(--tilt-y, 0deg))
+      rotateY(var(--tilt-x, 0deg))
+      scale(1.012) !important;
+  }
+
+  .spotlight-target::after {
+    opacity: 0;
+    transition: opacity .28s ease !important;
+  }
+  .spotlight-target:hover::after,
+  .spotlight-target:focus-visible::after {
+    opacity: 1;
+  }
+
+  .creator-photo-gallery figure,
+  #page-about .creator-photo,
+  .image-frame,
+  .film-image-row img,
+  .belfast-visual {
+    transition:
+      transform .42s cubic-bezier(.2,.78,.22,1),
+      box-shadow .35s ease,
+      border-color .35s ease,
+      filter .35s ease !important;
+  }
+  .creator-photo-gallery figure:hover,
+  #page-about .creator-photo:hover,
+  .image-frame:hover,
+  .belfast-visual:hover {
+    transform: translateY(-4px) scale(1.008);
+    border-color: rgba(216, 184, 135, .58) !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,.30), 0 0 22px rgba(112,190,235,.14) !important;
+  }
+}
+
+/* Bring back the subtle banner parallax already driven by the page's scroll listener. */
+.hero-slide { background-position: center calc(44% + var(--parallax-y, 0px)) !important; }
+.page-hero { background-position: center calc(46% + var(--parallax-y, 0px)) !important; }
+.hero-slide,
+.page-hero {
+  transition: background-position .28s linear, opacity .8s ease, visibility .8s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-page.is-active .reveal,
+  .route-page.is-active .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="progress"></div>
@@ -842,7 +973,7 @@ html[lang="zh-CN"] #page-film .tbo-quote-translation{display:block!important}
         if(entry.isIntersecting) entry.target.classList.add('visible');
         else entry.target.classList.remove('visible');
       });
-    },{threshold:0.01,rootMargin:'220px 0px 220px 0px'});
+    },{threshold:0.08,rootMargin:'-8% 0px -8% 0px'});
     let activeRoute='';
     const syncRoute=()=>{
       const page=document.querySelector('.route-page.is-active');
