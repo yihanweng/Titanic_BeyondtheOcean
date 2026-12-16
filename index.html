@@ -1966,6 +1966,1250 @@ header.site-header {
 }
 
 </style>
+
+<style id="tbo-v59-desktop-hero-typography">
+/* v59: adjustments are scoped to the two requested desktop hero sections only. */
+@media (min-width: 821px) {
+  /* Merchandise: place the copy just a little lower in the hero. */
+  #page-shop > .page-hero .hero-content {
+    transform: translateY(10px);
+  }
+
+  /* About: use a narrower, centered text column with comfortable side margins.
+     Reducing the lower padding moves the copy down without overriding .reveal transforms. */
+  #page-about > .page-hero.about-hero .page-hero-content {
+    box-sizing: border-box;
+    width: min(calc(100% - 44px), 1160px) !important;
+    max-width: 1160px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-bottom: 60px !important;
+  }
+}
+</style>
+<style id="v60-about-hero-and-contact">
+/* About-page hero: move the copy into the open grass area, below the DMU welcome sign. */
+@media (min-width: 1100px) {
+  #page-about > .page-hero.about-hero > .page-hero-content {
+    position: relative !important;
+    top: 140px !important;
+    box-sizing: border-box !important;
+    width: min(950px, 100%) !important;
+    max-width: 950px !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    padding-bottom: 56px !important;
+  }
+  #page-about > .page-hero.about-hero h1 {
+    font-size: clamp(3.6rem, 5.1vw, 4.6rem) !important;
+  }
+  #page-about > .page-hero.about-hero p {
+    max-width: 900px !important;
+    font-size: .88rem !important;
+    line-height: 1.5 !important;
+  }
+}
+@media (min-width: 821px) and (max-width: 1099px) {
+  #page-about > .page-hero.about-hero > .page-hero-content {
+    position: relative !important;
+    top: 82px !important;
+    box-sizing: border-box !important;
+    width: min(760px, 100%) !important;
+    max-width: 760px !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    padding-bottom: 48px !important;
+  }
+  #page-about > .page-hero.about-hero .hero-content h1,
+  #page-about > .page-hero.about-hero h1 {
+    font-size: clamp(2.6rem, 4.7vw, 3.7rem) !important;
+  }
+  #page-about > .page-hero.about-hero p {
+    max-width: 760px !important;
+    font-size: .86rem !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* Contact block is intentionally scoped to the About page only. */
+#page-about .about-contact-section {
+  padding-top: 46px !important;
+  padding-bottom: 82px !important;
+}
+#page-about .about-contact-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(22px, 3.2vw, 40px);
+  border: 1px solid rgba(222,237,255,.17);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
+  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 20px 48px rgba(0,0,0,.16);
+  min-width: 0;
+}
+#page-about .about-contact-heading {
+  width: min(100%, 760px);
+  margin: 0 auto 26px;
+  text-align: center;
+}
+#page-about .about-contact-heading h2 {
+  margin: 10px 0 12px;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+}
+#page-about .about-contact-heading p {
+  max-width: 66ch;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.75;
+}
+#page-about .about-contact-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+#page-about .about-contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1px solid rgba(222,237,255,.16);
+  border-radius: 17px;
+  background: rgba(7,23,38,.46);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+}
+#page-about .about-contact-detail:hover,
+#page-about .about-contact-detail:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(216,184,135,.62);
+  background: rgba(255,255,255,.075);
+  box-shadow: 0 12px 28px rgba(0,0,0,.2), 0 0 18px rgba(216,184,135,.08);
+  outline: none;
+}
+#page-about .about-contact-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: var(--gold2);
+  background: rgba(216,184,135,.1);
+}
+#page-about .about-contact-icon svg { display: block; width: 21px; height: 21px; }
+#page-about .about-contact-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#page-about .about-contact-label { color: var(--gold); font-size: .63rem; letter-spacing: .15em; font-weight: 650; }
+#page-about .about-contact-copy strong { color: #eaf0f6; font-size: .88rem; font-weight: 550; line-height: 1.45; overflow-wrap: anywhere; }
+#page-about .about-contact-arrow { margin-left: auto; flex: 0 0 auto; color: var(--gold2); font-size: 1.05rem; }
+#page-about .about-contact-social-heading {
+  margin: 25px 0 12px;
+  color: var(--dim);
+  text-align: center;
+  font-size: .64rem;
+  font-weight: 650;
+  letter-spacing: .19em;
+}
+#page-about .about-contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+#page-about .creator-contact-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid rgba(222,237,255,.18);
+  border-radius: 999px;
+  background: rgba(255,255,255,.045);
+  color: #e7eef5;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: .74rem;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+#page-about .creator-contact-social:hover,
+#page-about .creator-contact-social:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(216,184,135,.65);
+  background: rgba(216,184,135,.12);
+  outline: none;
+}
+#page-about .creator-contact-social svg { display: block; width: 17px; height: 17px; flex: 0 0 17px; }
+#page-about .creator-contact-social span { color: inherit; font-size: .73rem; line-height: 1; }
+
+@media (max-width: 760px) {
+  #page-about .about-contact-section { padding-top: 32px !important; padding-bottom: 58px !important; }
+  #page-about .about-contact-panel { padding: 22px 16px; border-radius: 21px; }
+  #page-about .about-contact-heading { margin-bottom: 20px; }
+  #page-about .about-contact-heading h2 { font-size: 1.85rem; }
+  #page-about .about-contact-details { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #page-about .about-contact-detail { padding: 14px 13px; gap: 11px; }
+  #page-about .about-contact-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #page-about .creator-contact-social { justify-content: flex-start; width: 100%; box-sizing: border-box; padding: 9px 10px; }
+}
+@media (max-width: 360px) {
+  #page-about .about-contact-copy strong { font-size: .8rem; }
+  #page-about .creator-contact-social { gap: 6px; padding: 8px; }
+  #page-about .creator-contact-social span { font-size: .68rem; }
+}
+</style>
+<style id="v61-about-hero-and-featured-lego">
+/* About hero: lower-left text block, below the DMU welcome lettering. */
+#page-about > .page-hero.about-hero {
+  position: relative !important;
+  overflow: hidden !important;
+  height: 420px !important;
+  min-height: 420px !important;
+  max-height: 420px !important;
+  background-position: center 42% !important;
+}
+#page-about > .page-hero.about-hero > .page-hero-content {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: auto !important;
+  bottom: 30px !important;
+  left: clamp(28px, 8.2%, 116px) !important;
+  right: auto !important;
+  width: min(820px, calc(100% - 178px)) !important;
+  max-width: 820px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+#page-about > .page-hero.about-hero > .page-hero-content .eyebrow {
+  margin-bottom: 12px !important;
+}
+#page-about > .page-hero.about-hero > .page-hero-content h1 {
+  max-width: 820px !important;
+  margin: 0 0 12px !important;
+  font-size: clamp(2.9rem, 4.5vw, 4.1rem) !important;
+  line-height: 1.04 !important;
+  text-wrap: balance;
+}
+#page-about > .page-hero.about-hero > .page-hero-content p {
+  max-width: 700px !important;
+  margin: 0 !important;
+  font-size: .92rem !important;
+  line-height: 1.48 !important;
+}
+
+/* Featured LEGO Titanic collectible — informational showcase only, not a purchase control. */
+#page-shop .lego-feature-section {
+  padding: 42px 0 28px !important;
+}
+#page-shop .lego-feature-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 auto 16px;
+}
+#page-shop .lego-feature-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+#page-shop .lego-logo-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #e3000b;
+  border: 1px solid rgba(255,255,255,.3);
+  box-shadow: 0 7px 18px rgba(0,0,0,.22);
+}
+#page-shop .lego-logo-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: italic 900 17px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: -1.4px;
+  text-shadow: -2px -2px 0 #111, 2px -2px 0 #111, -2px 2px 0 #111, 2px 2px 0 #111, 0 0 0 4px #ffe500;
+}
+#page-shop .lego-logo-wrap img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
+  background: #e3000b;
+}
+#page-shop .lego-brand-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#page-shop .lego-brand-caption strong {
+  color: #f4f0e8;
+  font-size: .9rem;
+  letter-spacing: .12em;
+  font-weight: 750;
+}
+#page-shop .lego-brand-caption small {
+  color: #aebdcb;
+  font-size: .65rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+#page-shop .lego-feature-card {
+  display: grid;
+  grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  gap: clamp(20px,3vw,38px);
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(20px,3vw,36px);
+  border: 1px solid rgba(222,237,255,.2);
+  border-radius: 28px;
+  background: linear-gradient(135deg,rgba(22,46,68,.92),rgba(8,23,38,.96));
+  box-shadow: 0 22px 60px rgba(0,0,0,.23), inset 0 1px rgba(255,255,255,.1);
+  overflow: hidden;
+}
+#page-shop .lego-feature-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: 4px 0;
+}
+#page-shop .lego-feature-series {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 13px;
+  color: #e5c89b;
+  font-size: .67rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+#page-shop .lego-set-number {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(229,200,155,.35);
+  border-radius: 999px;
+  padding: 5px 9px;
+  color: #dce7f1;
+  font-size: .62rem;
+  letter-spacing: .1em;
+}
+#page-shop .lego-feature-copy h2 {
+  margin: 0 0 12px;
+  color: #f4f0e8;
+  font-family: var(--serif);
+  font-size: clamp(2rem,3.7vw,3.25rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+#page-shop .lego-feature-subtitle {
+  margin: 0 0 14px;
+  color: #d9c39d;
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+#page-shop .lego-feature-description {
+  max-width: 560px;
+  margin: 0 0 18px;
+  color: #c4d0dd;
+  font-size: .88rem;
+  line-height: 1.7;
+}
+#page-shop .lego-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  width: 100%;
+  gap: 10px;
+  margin: 0 0 19px;
+}
+#page-shop .lego-spec {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(222,237,255,.12);
+  border-radius: 13px;
+  background: rgba(255,255,255,.045);
+}
+#page-shop .lego-spec strong {
+  display: block;
+  color: #f4dfba;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+#page-shop .lego-spec span {
+  display: block;
+  margin-top: 4px;
+  color: #aebdcb;
+  font-size: .63rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+#page-shop .lego-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 6px 14px;
+  width: 100%;
+  padding-top: 15px;
+  border-top: 1px solid rgba(222,237,255,.15);
+}
+#page-shop .lego-price-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #aebdcb;
+  font-size: .64rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#page-shop .lego-price-value {
+  color: #f0d7ad;
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1;
+}
+#page-shop .lego-price-date {
+  color: #8fa2b5;
+  font-size: .66rem;
+  line-height: 1.4;
+  margin-left: auto;
+}
+#page-shop .lego-editorial-note {
+  margin: 14px 0 0;
+  color: #8fa2b5;
+  font-size: .67rem;
+  line-height: 1.55;
+}
+#page-shop .lego-feature-gallery {
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(150px,.65fr);
+  grid-template-rows: minmax(260px,1fr) minmax(125px,.48fr);
+  gap: 12px;
+  min-width: 0;
+  min-height: 430px;
+}
+#page-shop .lego-gallery-main,
+#page-shop .lego-gallery-detail {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 18px;
+  background: #f7f7f5;
+}
+#page-shop .lego-gallery-main {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+#page-shop .lego-gallery-detail {
+  grid-column: 2;
+  grid-row: 2;
+}
+#page-shop .lego-gallery-main img,
+#page-shop .lego-gallery-detail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #f7f7f5;
+}
+#page-shop .lego-gallery-caption {
+  display: flex;
+  align-items: center;
+  grid-column: 1;
+  grid-row: 2;
+  padding: 12px 16px;
+  color: #dce6ef;
+  font-size: .74rem;
+  line-height: 1.5;
+  border-left: 2px solid rgba(216,184,135,.75);
+  background: rgba(255,255,255,.035);
+}
+#page-shop .lego-gallery-detail figcaption {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  color: #fff;
+  background: rgba(4,15,27,.72);
+  font-size: .58rem;
+  line-height: 1.35;
+  text-align: center;
+}
+#page-shop .lego-feature-card:hover {
+  border-color: rgba(216,184,135,.42);
+  box-shadow: 0 25px 68px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.12);
+}
+
+@media (max-width: 820px) {
+  #page-about > .page-hero.about-hero {
+    height: 470px !important;
+    min-height: 470px !important;
+    max-height: 470px !important;
+    background-position: center 42% !important;
+  }
+  #page-about > .page-hero.about-hero > .page-hero-content {
+    left: 22px !important;
+    right: 22px !important;
+    bottom: 22px !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #page-about > .page-hero.about-hero > .page-hero-content h1 {
+    max-width: 100% !important;
+    font-size: clamp(2.15rem,7.7vw,2.85rem) !important;
+    line-height: 1.04 !important;
+  }
+  #page-about > .page-hero.about-hero > .page-hero-content p {
+    max-width: 100% !important;
+    font-size: .85rem !important;
+    line-height: 1.48 !important;
+  }
+  #page-shop .lego-feature-section {
+    padding: 28px 0 20px !important;
+  }
+  #page-shop .lego-feature-heading {
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  #page-shop .lego-logo-wrap {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+  #page-shop .lego-feature-card {
+    grid-template-columns: minmax(0,1fr);
+    gap: 18px;
+    padding: 18px;
+    border-radius: 22px;
+  }
+  #page-shop .lego-feature-copy h2 {
+    font-size: clamp(2rem,8vw,2.65rem);
+  }
+  #page-shop .lego-feature-description {
+    font-size: .84rem;
+    line-height: 1.65;
+  }
+  #page-shop .lego-feature-gallery {
+    grid-template-columns: minmax(0,1fr) minmax(115px,.72fr);
+    grid-template-rows: minmax(205px,auto) minmax(110px,auto);
+    gap: 9px;
+    min-height: 0;
+  }
+  #page-shop .lego-gallery-caption {
+    padding: 9px 10px;
+    font-size: .68rem;
+  }
+  #page-shop .lego-price-date {
+    margin-left: 0;
+  }
+}
+@media (max-width: 380px) {
+  #page-about > .page-hero.about-hero {
+    height: 490px !important;
+    min-height: 490px !important;
+    max-height: 490px !important;
+  }
+  #page-shop .lego-feature-card { padding: 15px; }
+  #page-shop .lego-spec-grid { gap: 8px; }
+  #page-shop .lego-spec { padding: 9px 10px; }
+}
+</style>
+
+
+<style id="tbo-v63-featured-lego-clean-layout">
+/* The featured LEGO item is contained within the existing collection section and kept visually compact. */
+#page-shop #lego-featured-10294 {
+  width: 100%;
+  max-width: 1120px;
+  margin: 24px auto 30px;
+  padding: 0;
+  box-sizing: border-box;
+}
+#page-shop #lego-featured-10294 .lego-feature-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr) !important;
+  grid-template-areas:
+    "top top"
+    "copy gallery" !important;
+  align-items: center !important;
+  gap: 15px 26px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 18px 22px !important;
+  border: 1px solid rgba(222,237,255,.2) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(135deg,rgba(22,46,68,.92),rgba(8,23,38,.97)) !important;
+  box-shadow: 0 16px 42px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.1) !important;
+  overflow: hidden !important;
+}
+#page-shop #lego-featured-10294 .lego-feature-topline {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 11px;
+  border-bottom: 1px solid rgba(222,237,255,.13);
+}
+#page-shop #lego-featured-10294 .lego-feature-topline .eyebrow {
+  margin: 0 0 3px;
+  font-size: .65rem;
+  letter-spacing: .2em;
+}
+#page-shop #lego-featured-10294 .lego-feature-kicker {
+  color: #9eafbf;
+  font-size: .72rem;
+  line-height: 1.4;
+}
+#page-shop #lego-featured-10294 .lego-feature-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 5px 9px 5px 6px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 13px;
+  background: rgba(255,255,255,.045);
+}
+#page-shop #lego-featured-10294 .lego-logo-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e3000b;
+}
+#page-shop #lego-featured-10294 .lego-logo-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: italic 900 15px/1 Arial,Helvetica,sans-serif;
+  letter-spacing: -1.3px;
+  text-shadow: -1px -1px 0 #111,1px -1px 0 #111,-1px 1px 0 #111,1px 1px 0 #111;
+}
+#page-shop #lego-featured-10294 .lego-logo-wrap img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  box-sizing: border-box;
+  object-fit: contain;
+  background: #e3000b;
+}
+#page-shop #lego-featured-10294 .lego-brand-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#page-shop #lego-featured-10294 .lego-brand-caption strong {
+  color: #f4f0e8;
+  font-size: .78rem;
+  letter-spacing: .11em;
+  font-weight: 750;
+  white-space: nowrap;
+}
+#page-shop #lego-featured-10294 .lego-brand-caption small {
+  color: #b0bdc9;
+  font-size: .59rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#page-shop #lego-featured-10294 .lego-feature-copy {
+  grid-area: copy;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+#page-shop #lego-featured-10294 .lego-feature-series {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 7px;
+  color: #e5c89b;
+  font-size: .61rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+#page-shop #lego-featured-10294 .lego-set-number {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid rgba(229,200,155,.32);
+  border-radius: 999px;
+  color: #dce7f1;
+  font-size: .59rem;
+  letter-spacing: .08em;
+}
+#page-shop #lego-featured-10294 .lego-feature-copy h2 {
+  margin: 0 0 5px !important;
+  color: #f4f0e8 !important;
+  font-family: var(--serif) !important;
+  font-size: clamp(1.85rem, 2.8vw, 2.55rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.035em !important;
+  overflow-wrap: normal;
+}
+#page-shop #lego-featured-10294 .lego-feature-subtitle {
+  margin: 0 0 8px !important;
+  color: #d9c39d !important;
+  font-size: .63rem !important;
+  font-weight: 650;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+#page-shop #lego-featured-10294 .lego-feature-description {
+  max-width: 520px;
+  margin: 0 0 10px !important;
+  color: #c4d0dd !important;
+  font-size: .79rem !important;
+  line-height: 1.52 !important;
+}
+#page-shop #lego-featured-10294 .lego-spec-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  gap: 7px !important;
+  width: 100% !important;
+  margin: 0 0 10px !important;
+}
+#page-shop #lego-featured-10294 .lego-spec {
+  min-width: 0 !important;
+  padding: 7px 8px !important;
+  border: 1px solid rgba(222,237,255,.12) !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,.045) !important;
+}
+#page-shop #lego-featured-10294 .lego-spec strong {
+  display: block;
+  color: #f4dfba;
+  font-size: .84rem;
+  line-height: 1.2;
+}
+#page-shop #lego-featured-10294 .lego-spec span {
+  display: block;
+  margin-top: 3px;
+  color: #aebdcb;
+  font-size: .55rem;
+  line-height: 1.3;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#page-shop #lego-featured-10294 .lego-price-row {
+  display: flex !important;
+  align-items: end !important;
+  justify-content: space-between !important;
+  gap: 8px 12px !important;
+  width: 100% !important;
+  padding-top: 9px !important;
+  border-top: 1px solid rgba(222,237,255,.14) !important;
+}
+#page-shop #lego-featured-10294 .lego-price-label {
+  display: block;
+  margin: 0 0 3px;
+  color: #aebdcb;
+  font-size: .56rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#page-shop #lego-featured-10294 .lego-price-value {
+  color: #f0d7ad;
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  line-height: 1;
+}
+#page-shop #lego-featured-10294 .lego-price-date {
+  margin-left: auto;
+  color: #8fa2b5;
+  font-size: .59rem;
+  line-height: 1.35;
+  text-align: right;
+}
+#page-shop #lego-featured-10294 .lego-add-to-bag {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 164px !important;
+  min-height: 42px !important;
+  margin: 11px 0 0 !important;
+  padding: 10px 19px !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+}
+#page-shop #lego-featured-10294 .lego-editorial-note {
+  max-width: 560px;
+  margin: 8px 0 0 !important;
+  color: #91a2b4 !important;
+  font-size: .57rem !important;
+  line-height: 1.45 !important;
+}
+#page-shop #lego-featured-10294 .lego-feature-gallery {
+  grid-area: gallery;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+#page-shop #lego-featured-10294 .lego-gallery-main {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: clamp(230px, 23vw, 290px) !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
+  border-radius: 15px !important;
+  background: #f7f7f5 !important;
+}
+#page-shop #lego-featured-10294 .lego-carousel-image {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background: #f7f7f5 !important;
+}
+#page-shop #lego-featured-10294 .lego-carousel-arrow {
+  position: absolute !important;
+  top: 50% !important;
+  z-index: 3 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  transform: translateY(-50%) !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  border-radius: 50% !important;
+  color: #10263a !important;
+  background: rgba(255,255,255,.93) !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,.16) !important;
+  font: 700 24px/1 Arial, sans-serif !important;
+  cursor: pointer !important;
+}
+#page-shop #lego-featured-10294 .lego-carousel-prev { left: 10px !important; }
+#page-shop #lego-featured-10294 .lego-carousel-next { right: 10px !important; }
+#page-shop #lego-featured-10294 .lego-carousel-arrow:hover {
+  color: #10263a !important;
+  background: #ead7b7 !important;
+}
+#page-shop #lego-featured-10294 .lego-carousel-count {
+  position: absolute !important;
+  right: 10px !important;
+  bottom: 10px !important;
+  z-index: 3 !important;
+  padding: 5px 9px !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  background: rgba(4,15,27,.78) !important;
+  font: 600 .66rem/1.2 Arial,sans-serif !important;
+}
+#page-shop #lego-featured-10294 .lego-gallery-caption {
+  margin: 0 !important;
+  padding: 5px 3px 0 !important;
+  color: #b9c7d4 !important;
+  font-size: .68rem !important;
+  line-height: 1.4 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+#page-shop #lego-featured-10294 .lego-feature-card:hover {
+  border-color: rgba(216,184,135,.4) !important;
+  box-shadow: 0 20px 52px rgba(0,0,0,.27), inset 0 1px rgba(255,255,255,.12) !important;
+}
+
+@media (max-width: 1000px) {
+  #page-shop #lego-featured-10294 .lego-feature-card {
+    grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr) !important;
+    gap: 13px 18px !important;
+    padding: 16px !important;
+  }
+  #page-shop #lego-featured-10294 .lego-spec-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+  #page-shop #lego-featured-10294 .lego-gallery-main {
+    height: 250px !important;
+  }
+}
+@media (max-width: 820px) {
+  #page-shop #lego-featured-10294 {
+    margin: 18px auto 23px;
+  }
+  #page-shop #lego-featured-10294 .lego-feature-card {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-areas: "top" "gallery" "copy" !important;
+    gap: 13px !important;
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+  #page-shop #lego-featured-10294 .lego-feature-topline {
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 9px;
+  }
+  #page-shop #lego-featured-10294 .lego-feature-kicker {
+    max-width: 190px;
+    font-size: .65rem;
+  }
+  #page-shop #lego-featured-10294 .lego-feature-lockup {
+    padding: 4px 7px 4px 4px;
+    gap: 7px;
+  }
+  #page-shop #lego-featured-10294 .lego-logo-wrap {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+  #page-shop #lego-featured-10294 .lego-brand-caption strong { font-size: .68rem; }
+  #page-shop #lego-featured-10294 .lego-brand-caption small { font-size: .52rem; }
+  #page-shop #lego-featured-10294 .lego-gallery-main { height: 220px !important; }
+  #page-shop #lego-featured-10294 .lego-feature-description { font-size: .77rem !important; }
+  #page-shop #lego-featured-10294 .lego-price-value { font-size: 1.5rem; }
+  #page-shop #lego-featured-10294 .lego-editorial-note { font-size: .56rem !important; }
+}
+@media (max-width: 360px) {
+  #page-shop #lego-featured-10294 .lego-feature-topline {
+    align-items: flex-start;
+  }
+  #page-shop #lego-featured-10294 .lego-feature-kicker { max-width: 145px; }
+  #page-shop #lego-featured-10294 .lego-carousel-arrow {
+    width: 34px !important; height: 34px !important;
+  }
+}
+
+/* About hero: keep the title inside the image frame, with consistent left/top-safe spacing. */
+@media (min-width: 821px) {
+  #page-about > .page-hero.about-hero > .page-hero-content {
+    position: absolute !important;
+    top: auto !important;
+    bottom: 50px !important;
+    left: clamp(30px, 6.5%, 88px) !important;
+    right: auto !important;
+    width: min(790px, calc(100% - 125px)) !important;
+    max-width: 790px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+  #page-about > .page-hero.about-hero > .page-hero-content h1 {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: clamp(2.75rem, 4vw, 3.7rem) !important;
+    line-height: 1.05 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #page-about > .page-hero.about-hero > .page-hero-content p {
+    width: 100% !important;
+    max-width: 690px !important;
+    overflow-wrap: break-word !important;
+  }
+}
+@media (min-width: 821px) and (max-width: 1024px) {
+  #page-about > .page-hero.about-hero > .page-hero-content {
+    left: 30px !important;
+    bottom: 42px !important;
+    width: calc(100% - 60px) !important;
+    max-width: 680px !important;
+  }
+  #page-about > .page-hero.about-hero > .page-hero-content h1 {
+    font-size: clamp(2.25rem, 4.1vw, 2.9rem) !important;
+  }
+}
+</style>
+
+
+<style id="tbo-v64-lego-hover-lightbox-cart-and-about-nudge">
+/* LEGO feature: restore the same restrained lift/glow interaction as the collectible cards. */
+#page-shop #lego-featured-10294 .lego-feature-card {
+  transform: translateY(0);
+  transition:
+    transform .32s cubic-bezier(.2,.72,.2,1),
+    border-color .32s ease,
+    box-shadow .32s ease,
+    background-color .32s ease;
+  will-change: transform;
+}
+@media (hover:hover) and (pointer:fine) {
+  #page-shop #lego-featured-10294 .lego-feature-card:hover {
+    transform: translateY(-6px) !important;
+    border-color: rgba(216,184,135,.72) !important;
+    box-shadow:
+      0 25px 58px rgba(0,0,0,.32),
+      0 0 0 1px rgba(216,184,135,.12),
+      0 0 30px rgba(216,184,135,.10),
+      inset 0 1px rgba(255,255,255,.14) !important;
+  }
+}
+#page-shop #lego-featured-10294 .lego-carousel-image {
+  object-fit: contain !important;
+  object-position: center center !important;
+  padding: 8px;
+  box-sizing: border-box;
+  cursor: zoom-in !important;
+  transition: filter .22s ease, transform .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  #page-shop #lego-featured-10294 .lego-carousel-image:hover {
+    filter: brightness(1.035);
+  }
+}
+#page-shop #lego-featured-10294 .lego-gallery-main {
+  position: relative !important;
+  display: block !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  background: #f7f7f5 !important;
+}
+#page-shop #lego-featured-10294 .lego-carousel-count {
+  pointer-events: none;
+}
+
+/* Link the displayed UK price directly to LEGO's official product page. */
+#page-shop #lego-featured-10294 .lego-price-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+#page-shop #lego-featured-10294 .lego-price-link-label {
+  color: #d8b887;
+  font-size: .68rem;
+  line-height: 1.25;
+  letter-spacing: .04em;
+  text-decoration: underline;
+  text-decoration-color: rgba(216,184,135,.55);
+  text-underline-offset: 3px;
+}
+#page-shop #lego-featured-10294 .lego-price-link:hover .lego-price-value,
+#page-shop #lego-featured-10294 .lego-price-link:focus-visible .lego-price-value {
+  color: #fff0d7;
+}
+#page-shop #lego-featured-10294 .lego-price-link:focus-visible {
+  outline: 2px solid #d8b887;
+  outline-offset: 4px;
+}
+
+/* Image viewer: one image at a time, full image visible, close and arrow controls. */
+.lego-image-lightbox[hidden] { display: none !important; }
+.lego-image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  box-sizing: border-box;
+  background: rgba(2,9,17,.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.lego-lightbox-panel {
+  position: relative;
+  width: min(1180px, 100%);
+  height: min(900px, 92dvh);
+  display: grid;
+  grid-template-columns: 54px minmax(0,1fr) 54px;
+  grid-template-rows: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 52px 14px 14px;
+  box-sizing: border-box;
+  border: 1px solid rgba(226,237,247,.2);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(12,29,46,.98), rgba(4,14,25,.99));
+  box-shadow: 0 30px 90px rgba(0,0,0,.55);
+}
+.lego-lightbox-image {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #f7f7f5;
+  border-radius: 12px;
+}
+.lego-lightbox-caption {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  color: #dbe5ee;
+  font-size: .82rem;
+  text-align: center;
+  line-height: 1.45;
+  min-height: 1.45em;
+}
+.lego-lightbox-close,
+.lego-lightbox-prev,
+.lego-lightbox-next {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.35);
+  color: #f7f2e9;
+  background: rgba(255,255,255,.1);
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.lego-lightbox-close:hover,
+.lego-lightbox-prev:hover,
+.lego-lightbox-next:hover {
+  color: #122234;
+  background: #e8cfaa;
+}
+.lego-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font: 300 27px/1 Arial,sans-serif;
+}
+.lego-lightbox-prev,
+.lego-lightbox-next {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font: 400 30px/1 Arial,sans-serif;
+}
+.lego-lightbox-prev { grid-column: 1; grid-row: 1; }
+.lego-lightbox-next { grid-column: 3; grid-row: 1; }
+body.lego-lightbox-open { overflow: hidden !important; }
+
+@media (max-width: 600px) {
+  .lego-image-lightbox { padding: 10px; }
+  .lego-lightbox-panel {
+    height: min(92dvh, 760px);
+    grid-template-columns: 38px minmax(0,1fr) 38px;
+    gap: 5px;
+    padding: 48px 6px 10px;
+    border-radius: 15px;
+  }
+  .lego-lightbox-prev, .lego-lightbox-next {
+    width: 34px; height: 34px; font-size: 24px;
+  }
+  .lego-lightbox-close { width: 34px; height: 34px; }
+  .lego-lightbox-caption { font-size: .72rem; }
+}
+
+/* Give the shopping-bag drawer a little more vertical room while staying below the nav. */
+#cartDrawer .cart-item {
+  min-height: 128px !important;
+  padding: 18px 16px !important;
+  gap: 17px !important;
+  box-sizing: border-box !important;
+}
+#cartDrawer .cart-item img {
+  width: 88px !important;
+  height: 88px !important;
+  flex: 0 0 88px !important;
+  object-fit: contain !important;
+  background: rgba(255,255,255,.035) !important;
+  border-radius: 13px !important;
+}
+#cartDrawer .cart-item-copy { gap: 8px !important; }
+@media (max-width: 560px) {
+  #cartDrawer .cart-item { min-height: 118px !important; padding: 15px 12px !important; }
+  #cartDrawer .cart-item img { width: 78px !important; height: 78px !important; flex-basis: 78px !important; }
+}
+@media (min-width: 901px) {
+  #cartDrawer.cart-drawer {
+    top: 88px !important;
+    height: calc(100dvh - 104px) !important;
+    max-height: calc(100dvh - 104px) !important;
+  }
+}
+@media (max-width: 900px) {
+  #cartDrawer.cart-drawer {
+    top: 80px !important;
+    height: calc(100dvh - 88px) !important;
+    max-height: calc(100dvh - 88px) !important;
+  }
+}
+
+/* About hero: a very small left/up nudge, keeping the text inside the image frame. */
+@media (min-width: 821px) {
+  #page-about > .page-hero.about-hero > .page-hero-content {
+    left: calc(clamp(30px, 6.5%, 88px) - 6px) !important;
+    bottom: 56px !important;
+  }
+}
+@media (min-width: 821px) and (max-width: 1024px) {
+  #page-about > .page-hero.about-hero > .page-hero-content {
+    left: 24px !important;
+    bottom: 48px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-shop #lego-featured-10294 .lego-feature-card,
+  #page-shop #lego-featured-10294 .lego-carousel-image {
+    transition: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="progress"></div>
@@ -2202,8 +3446,100 @@ header.site-header {
   </div>
 </section>
 <section class="section compact scroll-depth"><div class="container split"><div class="image-frame landscape reveal"><img alt="Jack and Rose looking at the ocean at sunset" src="data:image/webp;base64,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"/></div><div class="reveal delay-1"><div class="eyebrow" data-en="NEXT STOP · MERCHANDISE" data-zh="下一站 · 周边商店">NEXT STOP · MERCHANDISE</div><h2 data-en="Take a piece of the story with you." data-zh="把这段故事，留在身边。">Take a piece of the story with you.</h2><p data-en="After sharing your thoughts with the fan community, continue to the merchandise shop to explore keepsakes and designs inspired by the film and its voyage." data-zh="在互动社区分享观影感受后，继续前往周边商店，看看以电影和这段航程为灵感的收藏与设计。">After sharing your thoughts with the fan community, continue to the merchandise shop to explore keepsakes and designs inspired by the film and its voyage.</p><a class="btn primary" data-en="Explore the merchandise →" data-zh="前往周边商店 →" href="#shop">Explore the merchandise →</a></div></div></section></section><section class="route-page" data-page="shop" id="page-shop"><section class="page-hero" style='background-image:url("data:image/webp;base64,UklGRhpxAABXRUJQVlA4IA5xAADwoAOdASqwBD8GPqlUqE6mJSisoRKogZAVCWlu/xaffQPeREnePXKLGPdf/N+BrTlUrU8Kf/PyL/Y//V1Deb/O89BL/5uEfTcpV//nq8/tsVXxP//n+vJXT8h/SZXzzi9mZ56OPIB/eNNfof+t5n/zb81ZM2ezAL/MN5RAF2cE7n3g1B/vb5m46V4T/zz1Fwfx58QPrXUH1rqFhdtR7uOVsEScfJBwpJS4Uks1gt93FV6hDgdYQYifiUH0bN22dVu9ld55/RZ6L9g90oRZSSN4WGhi8sq2x0P/VuMdv7w3tfsXBPOgeuWlSXEvCPJ4wrjePrXou/sZ0OSKd7dvhPuEHidGudNKc0tm3ERbgKDJ9LGHvh24WHmuWiZa748ZFijB0rjt5yCj8mgNfkh+q8pThnFIImfUEUtKbDvv/wAepRzpmxqADrAwHpeGGccVsHDZI7U8ByeFRL5JDiA/os/6CNusvWJCd7hPbg+ZG/45DFj6XfpPlZOULvZ0cW7v7xzjH9NzJ6ziBL+jwRPpYGEkbk+KJtR/pdRyIWU7wL04/M7eGX0ZovnxzTy9kow1eAkaCZGhFZKsEjaNboJAWhe599jitHHsvdpcP56ObCbbLDLfkNLK5DL617Srn0VZwu0vN3cYxXws/ftDE+/beGaRnxLhRCLhEAbzjZ7i9GJJwWFAFRTGsmP6IY5uS4zz4y7eDbbr8w6OIJryiCjAnr5IbQgFXlD0vAhPnXTzmKyy7b28Gr4cLQhOrdJQhRKXrA0nEBIBCJpyYSrmm+xKx8uA4aieC0jMp/bDdlXOlOzDjf4BSajm2miqgIK3RCSEF/qMgltJtphOr0ESeB6N+D8J4METyYX8oB58Tu+62EEyE2YL/tQEzGhj4LZdEIFHkxlbq6jU32+J270C/CEmI5gaGvqThOYtw0YNSByKgdC95AwZUlUR2YBJTKtJqpnAykggPDrtStt7ARUIFWkW09heCcnAVQgpr4D214uD1tN+SU/8wY50UyQONyRTLhEF17lP8d0tngtKXkiDhb2NAykWhvGNQvlmnkk2WLFK+SYYq+l1d1ZUByjj5IOnmuWCR4vbvcEeLopnW7QkhhjziWTq3671LErnE4XYSQROWl791g3ugVpsxSOSUmNSreRsPxaEoaoQ1FrrKM/JLcKcJSCS9vIS7V4U+7v+6vdbCz231HlyRA1dPVGoPHActwpqJJSox8iXtpmrnK5nGxaDBRHJrp6r+qgtbWk0nNBBi2F37uatt9kS7h41Yyacn9KxhXTy9QfIL8Y4ilxetB/8/tTOuxljet+BFqP7ilbdrrPxJYbx4VZ+0MskpK8wxAvCrikgaunAbXuhkHERaBfdNDflTeVx/J2v9D0+VCTTloj1nCucHkhoqkXVOzMpkNuFGHRdQ24dixDS7hDoMfBwgSBMKVfODwg4aYR9MwJitfpendPOcQtlfWIn//pcte2vSz+SzVbc4vQCXVUzOfpc9lGF9Ezy06BPUYP1AS3WZweCnmQOUGu7BiR+HSCVsibSGoMxrYV+A1UEv+uva2QHlT/8gKtdRe/spMbSDX3oHwyfIPfvBAfhvE8ln680EPEWTDK9iSvCVYMtPt+uMFRDxGSf51P155W4xckgtRF2LSOBojyL6zxMTm65WsB/MrnbQxAzJZ/SH2Kt9unJ049Q/z/JAESqKp261F+RZduGuuVHhePGw9xDd5K5hE4fDh0lVxZNQd5M679Ee3PcZ+YgZyc52hNyrNL9ZWJn8Ach6CdTkJiCIKRvsCPvxkm+pChcJGGknHgUeHHEww53jWfDa98bVLx/ZAUQTXuMTTJ5GmLV/5TnQJ6KTiHSiNdRxDlghxplR1s88wllZd385QLJyHgnVFw3F6HhNvPvwHg40ZXpq5Dh4CrcDJAZ2rUuQuSHBl5+St2viNRzKxuAgA1XBE2LNBKLRUigmlLxqmIdudC9Nk3G/pYl6Hv0kQwrkDBXUb/BI+HJlfGAfjzyQMgShmlrimyYIoKRZqD3ufTsdMJbdS01NTWMy3rWdxYTjijKEHAfYmpo/2eOuOPVtKqjm2fHIlG/KoxK2k0i3PtVVfbndHIBttkEixdyV+gqWSr0uITSX0iKne8SZLYHdJstroHXScVKdLBj9HCrmZpPBoAgoMoMk4Tv4IC5EAdAI7ORS4X1l7LvdqYWT0nEG4agAMQjCN7t9y0OWTGG4ngRWZxmdaUdhUwZMjlcy/cS4zkTF8LgPo+GFkefQwtD5fyg/6xa5FXExfOJZbpnYOLspHT9fNsj3o/unT16mvLgPn8B4Ds2VIqo62DEsBxneaCB7OC/ZSWfs648GceD2n/KruQSsv8/nLxeojCs1pfTfKNK7YuydecbxZ++SQaF4Ql339mppEJ1XhpUYEdIumsAFl+ndkFwbZkbao/B9yY0sIRSsAAP2751EaMUFyr7YOwwKdJnnkVDVBuHdhDjh7eKjHvdczRtHko3f3VWeM41cOhfP7pYKm8vjkdOUq6Z4sT/ILHEK8Gwwn59PRVGqpbQTSbhH0v7W0Eg/aZiZaW9mtTo0q/ZHbeZv/zR3eo+lIr/vTokleiiWIt/6Mhl9M6SxOGW8FzS7EwQewrvL5I4f0pxAjuezLzJLhwnPWHPB6R7xpKJOVryu5cmTORzOMyvKvvcRGhu1Yf8FBTFeNH/lxhOybl+ep3hltreydRkheyNQnIuEtPhbvMGI7ZcZTZcSIoMBp7HgsFgyy01uTs3KbtvfvAeUo/H0cDk0IAeeRBrS+I6EXHB0yaq3SlLel+5kjZXQCqS1gkMwPD2AfMSOxXsQIirAwzgOQjVNX+Ela07noULa4+sn4V3Yi/BQQOPi/YEGH2o711/c4yAKuVjhAqCOXfZ6AcVKyBYdJ8uRsAWSM1P7idYSR1B8Dvif8RH9X6s5UvQFOMEeqQP8Jy4FjaU4NlWUshFUVWPtgHoIQOkomLvSBbZmCKa0fUIG8q6M3MXOagbWQ0caw1SKJk0QwUf6LaY3T3K94uxKMw06e/V0mORAdHaKO/27vIatHQY99erJFIyJl3tLWzyC8LOQyIzJauVlAeRS5W2MBsLNYAlloLYr9mpaY5unrDMFqH7hodoFWoDx8DJid90aZ70plPkXFKseaNcm99/l04jjFs9XkcVxbPuRtKOZkEN996prnj46hDxP3ByBScS6WxgS41PcJviGwZQjQjlh17oIrki3hJYVeuF6Cf65BWzAqhjdfGzSJyLJU5DCOuBGu4hGxiY0Boc61ir9YpajJoNQZFUQU8n7hfKzM8mvQ8JR8lrW7hiNB+YZolISK3fgzHQluU0yIiwYeatsm5CjzFPXOPkqGu7zo4xbS7qwePtcWBQz/xnvubkdravC6nH6iRf5BDF9HvTtvZm3g1DuhkGJKdxMoVG3mUJtGPT1TEg4vGS49JO2M2gTvn7d/epHaae3+fXnmcAKxgzY2y9RJ2Z0cjEN/KiupSIVcFiF98fXb/rR6WI19CKZzo27X2Z66yn0kJ2jUR41/QCVlmdZ9fukAvL7xO+M+3BXXDh7Yvbriu2b86kzH3vMpEpbtWvgV90wRBXNIJCFYgvuVmQ9Ncz4r9gyUd14tujR16b75oigPE2UHTqBBDSDSggPs22al+HO29Q4QpwcmRyQZ7B/X2ozqLbg7QUgxSOxVsbN10H+iyssdd86R/Sqiy8CcvZQ0rac7wdZWAdxnz4QYRqKuXR677HtKcpqosMHZzcsXk8/JiZrn2zlNNXUBMYSL2ixKSs8oUGKt3DvtwXmFQDPeBndNKVcJvS6LwIPP2PQP676dmGwJUdbk2mJPIe6MDcsZ+cUfPhG/XGV0lqJwAtdzLsiBDAjhkKM56YvTl9YFDHHP+0k8jICf2QzcGV2oGgRYBgrFy1TDHmg/jr2R4AyC6ecziAiETfmtCRcA7YTRhQeqnqUpE1APdUhBjv7x9EFKarc8aEzDdNyC76rrjWJ3BBGNAOlqJnKOuXhl2mgwEvxuLTC6oHzWE7B9FtZUb8jieS9agFfDdEgx0SIs6H/LmcH9al8YjzalA+PbXIbYfQUNzgSgXQm4ch0WJJwwWUtfk7JZqMXSRRztraK9+MkU0fPLojZtsQKO9TSLsSqEwR6DVde1cALdoWpFu2XsxwgR3rsbyugYC4UrDflPbNCatDJdB5LhdnaA710s4dnJtYlUd/aq9cMnopQl7AyhbjDDgjQlV5CmSjBsPHVVSSXSmhfn1p8zlhCrwe++VEaQ4K/rhQq+GRnL5yuF3yqQCZTTCTlDQUu90L/4WGJgiucNQ1AHr1brAnO6qt7Z3gQgjZabYiy6KyLGa9Ublv1J2VJsykyrLTTukqgBKd18OxmHU9vGn5qLYXVnEZkYWIR3N/4fha+FoTd6vp3RMKgj7yw4GRK5C3ERFVgH7WEuLZin6mgZ3u6wFQ7R5L1Ludy2VZ2FTBAAdKPbqDVYcbRd1mkONvtncbXcey5qxijKDdxhobIFyBm2d4DD6lVm6QjVUN6IA0bQQjQ+C6hrukiNxWofU8C97DGwvHBviwpMXLN4qImQxMRDu+oanj+bn0na9gzx2l+lMYT/3KqnjAdlb9pfIDNbxM47++Vq6gAq8Tj90X6RyWthjxO/wpAmwIaktJ9Fd1wbBz5G/8jIODIG3LrcPW09QmcOXUvNGT1VJrtUJCVz29MalE+ndeGQFpvhOBzorPemgp8fLjVjTBEKkTyzQWU20NbmuJ24ptGMKbsEapD8boVPQvQQPpDv1Zsr4Fd6gSKgtIk75FN+qLSLs1rOp94go+jE2h6AvDwbllCZItxCQVtI8woIPWqM+6vpRX4I6Hxkf0WjqOSaUO08FN2nXf94xWHV7BqQonda6HkBOESibXakvdVzHNV+lVBbilBfDPGwUOPAoQa+H/88PI3UzOd7A8S2sAI8JKAZPEXnXo3iowyGLv1/zCukAbwV3TC8Uk6ojgeTgLU85HCkn8oNiZQJtUsSyJNMiRjj4IR2x4IW+VRdhsJOdYn7o5IwBpXzbl8c28zDpqmEDrppM3ktPBkYucW9ycihPAdizlaKItfZVaAPGBapfBqpPWNi+Y+Hb/r5//z0gB7zE20QZKoZ5EUzzzqAArmMyQ60CTkCmvgGQ7xwbSkvoZME63efXUhQi049uc/dQPma85lJhtKkDcaRfz8qxOyQqsJ6Iun8B4tKBpEbFAMJJnbtIrHfzsu6F6ZtbLsQiL73qdrM/X891l/lfHETi8gjXUdsmA1/VzG1bOQYAW+zwq1p4ds10ZiNAz+sEOSXpvDuZ9mZdRz1Fu5EglGV/+gPyEiVVpomNfiys1sw2xRIACiAIlekkYqNj+uMW3lCzeeCxHV4gtoOM+NtjYKJXymtu+Dz+7lqlG6HTJNVxUqeCcGShtx9tVL5iZp7qjAGg1KOt4VP/KQO1AQGoEc09gLxBfqvr/sek+tJGIbIOiyqm1tFJAnT6/D1aiMdTk77qnbh8LWA6t4HWhnmC0IXVs4NWU2vGPmbCirDMPQx2Pe3ozbSKiiJMxeX/u8vdubJbBJZhzYh8SpY4HVrgM9QdKbFlChhWSAlcqAWBuAxQUJ4yDOIFrbEAOO7xKslzTPSFMdQZ4dXNATFO7OdbQCJqPXnG8OEVnDJFGlXUuPv/H7s+jnbKF40erZKUfrSYmBJYVxX1gAD6SVgWLeo/nULmQmmhL/yuq5rvEV8ACNCJ1AGrWX9ck2Ew4mYNv7Kc72QTaqwaPujzXtkSuANLcUla8QJDSLzFSf4RMErSd7U3AhvAEEIbdIEgy6zmZfqV5i90+cHSHBkloA2LrLtrUHDATIJ6CasRtEV2v1IuioJbP0Ly8RUcBZgaHYcOH1ebT8/xeXIX3KOAJzjjQuzLXIs1VEwbO251kqsjU0rCmjT2QpEcNoarBpbfh0ThMN7AKGpjy8jWevhpekPLkON05zquAM1b/cC3c2Vly40cQ6kwxAnKb9GC9PS4Kai9l/V1ftEDIsg5+FA09Uprgjx0FG4qu0kNiQ0HtZqgoVYVKyyjjbj+lZ99NbKSaxXf5/vDGyG6OVkmwbxkyyWhXWOjFcX8x24B/w/NoX1faPnWhd2byKMQ8D8HyoMjkU0dgP0cD6wAFDtvf7tOH4jWCxOZcApcs2oqwrvQVb3YBibW+I07VrLXdpvX0dJGN2L4t2ygFVbfX2Su5p+CjrrU6mLKZ6hj+N/XS+akSgMoB+FjIzW969zcBdha+ihZcKRSDybymUBst2FucdUfjnSGWQHtEEGYnxJtqprKt9V2YLOR4li4gMcb0a/F28DGAahe8Y+ReuRAmINF3iHHMbY+TJhtjzyj0xqgPyRyw1lsaakGlVsMXbXYStPmPA1NpXI2QWRGaslRKE9OMQnmsfn25XpmaGOv3J/jK0WKU07hTMUv+CZ5+bMMP3yQIjgY/918ecPCNWLBkKUYBgTbgHWoWs/BxQJqDBTGHAEwPvUzTEFyrF8kuttyGEM9Ytx1FyJKUj3kmQkCdy7IEz7lXaQMkHc2a8tXukBwUBGzbyvGSR2sJ77cTGP83k+mEpE1aXqTH6dFhTyP1xiRNlX4pYLuEX3xhj52PKwWfJ+GmVQvnKIymM6nO/kXY0IAH8v+2slbuSIL0lY+DiABQYUIg2ZkPgZfnuwPcrBKX3RI+cxAIADq6u0cDkpMWI63tvTDwJTNJghZMtIEo1l+pNnESEo57XOChPSy+UjS0Cj341pe7bGO+IGdu0OQ6aFuC5WPHB8/ssnKB4Ou1Q56vMnPsdWPnY3BR1WVjQ4BJCrG3fbqpnoA41eICxVREmwqEPY2H2QOY/fkrpCVotxhV3x8sltAHoCYN5pVeJ3k0k5UDbFdFQTjq4MUUsoeLdPLDxccWmGLz1JadgY+SUH76Kw2bklcxnntPiJNNjNWk4yEgXGIac0Bo7jB/cnUDk/Sq9bG/X6mRxt1vGNau88B/y0CRf0Nz2kia4o9cSoFypKgwqnMxoJYBNYYCDcy7xmNdtYd2JL+0Z33qAqk5JLEEQJTGI2RamDTBDE2uBRyi35SRl5JxPjfK7kegQruzwfBqyUmr4z7Q59MKoefwFZPf3AUFhUouu/yQ/DegqsCm3DamBuvevVleMwOoBFVz3gVnTmwYBT/+wOiC6uxbhbNsYy2goA7vDNhU03fQMWVD/SWRs3l1M8ktJvl7fMO3XEfslW1yAP56NqeKbiv0uUjIrsZSP7yUha0beAbFNeJLmbhjQbzRs//A5elJcWHBVPjVQu6AAIM8WuJvEFY8cAU4orKxfnxB+CiE+dJe16Lg9I/JuiAHSkNmmEc4VehSfgY8rXY8RJGu2YhnDo1aB+cMsqk3Js0f7u0cKRTtuSabXrP4WCjDaYV7QoB6vq/EwoGdzaFE3PeJEtaJH51USJD6CJe4zdjpv1Mc9xtzKsDOzFuBNkUdDhQXSi5Pz7b2Ua32FXMfl5Xw+4EOT4Ubmn0lL/nLLYvk1OTGB6difQAusRa/Ren95qAjaGnrOuoUoF/kHpIBwinvYuf5N6iVDfnQGCecs9qKLKpyoB+U6I4QQnBp6+M6C9nb7qMqD5x8RbFy5toTxi19CHBz/8dbU33fYvxBsoLPphddVs6vEqKvtrmKIAzcfcak7y2bfYw3cn1tosaaIfQU4YECBKaww+vSnNmkJUDQrUVcd788JqYpHhDjindRegFN9gBIHJoDX7t/JFieorHvAU5kVhBrXZpAoOX43BWg9Z4Zv1IPSNBkdMsEviU8nTPGxSQKb+JsrCZNR6Lp2hU6EjETaIc9EKagMu/lRFmSVI8X1Ag3b/A34xauchgZgKUM4hGJqx6xy6286F3ZDNWZFz9Iwp0ysiP9O+pbLau7pdr6BPA4Ks15F42Zf9yzUNIyDIU651WT8MbXJl8GHdwfmjrLzuykcco4+WCOv1Cyqhd2PKIKR0oGJ1y/RRXDQzEo48Ce2NAgg9x0nARut9qCHXZ6jm0Q+LjfZ2txsYMzW6HJZWN3CCmrgTmzdPD1yHAwa3dEoW8StmXbO0YEfdtS5P4ZGWxvyrO1m8SM9KY4LrdEMW6QyxwQmg0//CLzB3dHapb4qIkTENO3mbkBLAzeKn+kJLkN0wnmvEvZUX9HCyvSCDtFF5r7wbNfRFwj3VVcVWBLjxxgv+r9VOdPcIxkF3B5vkghK0iSWiddsp6JI3f8UbSDYuvB/Ior7GplMBmHRllNNWt3+sg7ofRPZkomuPvsXUp/YmJ35tyS4a+ekUR1qozNVeJVRgBYTOkOM/eviOP3+lO4l3G3bX9Uoybf/FalR4UYLtzkBPi/MqQVVeWah6MHo4kM3BEOMroJ0eDxRjdyFLnsviiJb4jC9wkzCJurvkQ2mCPESfqRTYUMEwPsNIVs9XgkYlsWS/vMBfVAY3qNr1V8k7F3J7HeR6Tx45cp0OwCDOMRAFcmOxEmvRKqw07wlRxy6g3krfUslY43J7TAa89ZU53k3KowBaY0mh9W4Xtv1hdb/nnW7Gc75/JIKuPPG97WZAFFxgpXnngXP+5+/ReqrvbaDDL3yUO/8Hx7dg3xfiIL3AbYXx3xZMARJpdEmjGK9Pj8NluXx8gnbMOWmSMklSCLkFVgSZjfyk6cojYwfkz81NHqlLKmOK2ZeqpRqHZ48+MPK9w4XfUku5G8A9NjmywS93LFgFzaaIBqfVI+Jew0v1t5bkSb1SA/vmHRn3Ms6hunKMr+Z5LKIjl+gDCWG40pgRS9kYIYIy0YOfp2gfpCGOlsQ23OlaQo4HS0maIYmwjyXoJ8e6kw1+oL7q11TSJUZqE8j0yPuo8z4gJ0cJ9z0dqBi3nK83O2znI/pMfA7scD+kh+sCVNLpWj9qSMu/22oV3+fKEyZ+M4gA3QSyKROwsKilWzJ3+ykt9qjWbV3DBIeQjvFzbRDqL77YYry2QZMCBVuM/peoaHOtl//cBgbYKPJq3Mk00mmkvOqAORApEGRaCGzXDDUhkG/dNH+nRWl2LlX48xP4VFBPNTJh3Vw0UECAzazMARc5I3VyVuzAFmXzu5053bXF0WQk63vVpp/yH7k3OriPtewTUOWmW+leG3cWEFG7KlVH1R1ONVDFB3Hjwn49euF8b4pLIu70veCymOAJ7Y5KfJU97fiZ2iNO1MEXbskjblLjzU1BJzNapbIWp9EckTQvCknC6DTolhFzHVLykbzI/bHXmG8970vl0Lxtap1LZWXFAbIzYStxqYRTQRl8cvzwRyT345WjEluY1JJSphXQZAywG9hxmssRQjRm18jjYbjA7nGpyhjQEOncZR+fNbDrTn9i3oXQFB9XyYG7YENZOPA4EE3G/kOume9lkM129UnLJvPxXH2MHZZB+eIXwgP8kfcFUMuevbYDmfMkDNEIi1zBA11yZjccUd8v8Sqsonlp3ibpeY19CgYo7Qz7I0jSjH1rqH2j21sQLvzR2MrkD3lUxXGXl8KMDdBQj8JXOOm5bW/ghl7nu5ZUecxxtr0hOPyF/O4oS6YH0mXzQWyGcbXQ2GJWSYJCFS+gyNjI7LQq0f+7yxMBi3cakW71Fzi2odRCscKJt4GJfI1ZEOBlSCJiDsusDXcGyVzPcrVMGP7sogGZy207llWWoswGQRr3j5w5mwxjfV/MuRipw/FF1N2ItUsnuxAS0M36L4jrb4+JanOGWwZb+UmJncRNPHJIGm3WmKwPB4egUrv2G1LLCwhwlgLVadfhyG8nSdIdeaQF1Lnu3txNVn2IvxmKQCbbbtJj0azyAPatQIs9UinNxdNRzakg5i2XagBBlTAMKE/9jI0WPELZTOLRhlL0UhAJRFU9J3UJbox/raKWFGh07SGBgtanrCB+3RDsPzitKXwjUK5vQLODDI4FAZNvUhR7sEP8NkrDu544FULuNl7gGAk5z9wIee7Hh8rypcicl3qPAA/tzhPCLvWInbnsqUOMCwjqkm67f4VdJ3TRHrp7l1uH+VTJn/4jXjEvBiqyZKESzlhX1vWiTCkngaS2wJPnuTxK4moC+2zcMgsqXBEpbhkRt7CawPDi9aNXtx7KV+VsZJ0G6lJxSyLwyxH8AARuizoMm+GoNS+MoKUCOwMdTJY1Lb6jTyyQlL+OVYHLE4gzMOrgx9VLXpW/PIQQmmvY+nc1GVfMudQiPMCbxqEUCACUuRpKkcHmLc4BK/MAAAnIiNE/b3l2QWtGQjL9pYEVFXasegVB04ZAo1tOKPR+naxWksL0bnKWqPSQm0qBB+5lR0FvOd7hdkRz9yzJfPDSFdkf7AYcqldQVoXz41N5mNLwpkkw/iJzu34yYAiCoZMAojACTgAA1Uvp8pbZEdLrH7KhHT6NgQvJx1gINtshkwjK5GSV/88t1nmVD7Nhsf485CzbPcyH/nY6V1Zn98jbGRGH0Xc7jsboVvEv1Hc80kCze6UYLWKrle6NBhTQwgPboxIgL8EDP/SGATpqaRRGyq7cqWJH4NOCpNd64NVFRIE8sUb06XZ+7NvJ4tmSoakQPjRMrukkDRzRs4ObXqKnvTTFQ5EQMmZzyP6WP5YcCqbwfls/hrK+ht9FQZq64XLhFvYEnFh8iZhEbqJoO1gYaP48CH7uEkV0kAAAAAGDvy5c4wPjjiFOwNSI8Znz8+NhWT45h189Z/sZoYh53+rxN7Dcpm0NzQ7De9KA5ivopp8lXGSw0I1QuLQtTwcy6m0y5aTPBB94czRhmiyKEfibjeldbbawFDpl00/ovDC/qCvINMXOVCQDMkHRSqIA6qoqh4H9uwdaXJEwADtWNGgxJ8uKE8j/8hoVar804WVIRKmE2VhlA9NEI/F+lkXlML43V8uhVOjlXXbbBruK8YtvPHNWKxV7xfWMz3TlKcGpJQGYcpgwsv0ZJAkPZJpeYcWwBmv3PDhOBLpKbsRXMO89AAsm0RQuS7XSKxhaHpXa8FKI1oIaD7Jp+Ba8fmSXNg8/gAGeMuBh6RmQzB+q5AExIcOUvpAWCy3/cykVxxRb599McBVkH6YDFKaenF+WAh0MN50pedRqGaAD4jNzQ2WWv7NKPibRVR/G0X3MZJL/1lsqrBYnJOB/Yhik9mKOSbvrRRTZlJZIQhlMVtO1+HL1M9cE7JoTECi7h6NL3ZuP9NFPJI6IBOM2QTuOTinAgm+uToJCFvGhea4da0tzFXdeGExVdZ39337xihfo+lX1S4NHdpc3f6O64runCWc1jez0MBwAA1t+1s7XEHPQkL1UBfDTdb2asCMqPRAuKV9alhwYNy13ahswKK+4lA7n9XETDTL+NJKdfiAlFSeDax+bXdlNHVGbsZCbcPXzoQySDKpvSwaSkdzcKeRxsIiGtR2+bBgC8iWoVjjlktR784X4MaLmsyY+dDTl4nKlzN4GvNCW+yICtIsfCqDueOa66LnVpAAS3hxmtiqKDTD1pks3ZPDmqmlQ5kenG71iL7W40MnHW9XRKQ9HXZYXgHTZWmkFW5aPE1i0lCGioddikLzCmAt2EkV0evsZOlfhtT+3MqTwyxuDpkfHapBZEMNDZTq++A+f9ii/m4A+AneNZx7SOlmtxuAgAAjeP3Lwggto+Y+r7p+F1ZfcIG2+WggnfD1nHvcARb9UhqvVbicGjuFjyK/t2u6hCMXbJ1hnFA8+6qcf2ZFzScfFujrQprrxpnmHaha8pGH9lvUts/ETIlrViO0HHnJ8QJeRDa+sLYqXZ53p6/MbPhUAvFWRHfkHycDeTNHCu2vWviLaGBn0SZv3afKTvjAB+0FHkYNYNWMuiCySaqbbjX1LP3NF/bFkyVMISVEg64NHTHAxxfqaQerfCZAmbsWx3l0foZxHuS1s0W7ES6O5AXAAIqlC2La/8rqsgvNtzbYFm6pHv0EcI0AR0+bgzielS3YugCmxa+vNtpCaA9VIg+xnZ0spRjYxvzwM7JmTFJ8c2/PKBOFx4k0O2GtMMX1ETNnBx/JPh3CvGsIvP2TNSlrDkRxPQQPilUjXW83ZieaoMmU/PQZ5VigSLEzHXa1bx57DNnJuwto4O9/0f7iG0ZMEnYnOBmbkozrsN8R41u7A7IBfjhRkfUpOD0Z6Ga1djb28kdn1ZywKKMj6RWvAjBiVlZqDkGKtZFCPrRaG9Oj4RAk4LeS/WUbn/27MZ2WdQz/oEj5bsWY5nQyIeNJrMEZTEnJnGdDFAfivTrzvTmyq2Ygk66WSyb2QvE3cm0Cil3usOM67iTRPDH2jjZzXSXnCJQyj1mYS1mrZJ8LYTeaUkG32g43LlfizV9EujkrM1TnupoOnmsUqwpZG2OaUA4Qw1rnxxaE1/4/CAPZf9EH8If7tw/aqksBHNjNzWJtXS07e+wevJCZEaLSdKiEAfeHHYUIY8Spid/asJaw1D9MSXUDQ8h+cUJ/nJ2FREDiL743XGh6xR9NkGXY04mOmjdww4ICcJnMipTjddeYkcW81P0afFvumYsLeHguwGaZOY2+XVQDu8VF7uSSupMO4jnGpCb/1VV6tJbtXY/H5VpFZUgxYLg1gzYSOqF2iULeQAi/W5vJcgwnvDq7k6MQWrS6tj41j//hN73wYE7+ZB8wsj1wv0A0gvtnOovFeCQbMGNAOm0qxBz2pEjKSZ/gsttO/WBrvFuKAjX22V/M/OXUYuxJSRZ/OnUaCdSL51nXl0a9zLSpSf8x22yC8X1kK0WLDVLvV2ADG2uw0SV/fAUwhamP1mEg30mMDvCqLMp9771mNrybx15zzNTQknp6oMfsaNWOP0h29Ciz6TIMWt7RM5hSwJBxGU1qSJtnM6B5D0InZVsD3ycmTWg0PK6xK4UxjzPdeS7bGsC7EDQ5AwN/gm6JTGh/dYkA2VgADokYpM8JKFXd+3Q+LPp4IlMtq+YMKuJu+2E7TVQLzhny7x+39iKPaiIWyuKOZjDNkvafwVezGaW8A/3J14XHzqbqM5kCZj00VfUZPMXxiRIamN+H7T2K1GQEqCU5FengL8K2KFjy1499yFRcmAnkRmVZYFFG/oKE+5PtUjNApgI8BmW/DIJhLiNyru3mCLm+W1cpOz2ZomguAEKO9ZUq7JJS8uXIXnj5yDMm64FoiHS05vZeDm6580I+fiGKRq9XBhhlHnIDUW6Vo8zvEdWlrQgAc6PBUsdcguXbYiLSjQEadR9OuEY9KzCNhC0HXV4czEE/jq3l9ipXmqYA89IIvVRWp8hh+gfRF/mghb4J7FRQ+Xr8uBqdvhj5Q1D7+/lKZncJh/SqIePmJI3lLkQv37fYlp6OktrzQunx4co6OUjy9D32CdWjq41ewyT/xbR0WhyMY4VF/kS0E4b1jd6dLDTA83+zOWgXFT+r09bZwFPnVvFsG6Q46DQfCLv/Mhfjj5pohsXbZ4V7Eb0nOW4z+dQSbO4M2dLRMWtt3L43KbnFEQVimrDHLLCvtNzIPXk2VM3nMwRhDg7G2EW4askEkesp/L+EkIXk4Q+cUJTTvRQNg+gx9m5hgtXLkqtPPX87releclKK6QygCACzWTT0UrcA1ApTm4FWLL1ZvIGtduuRWNWm8Il9y9hUFgQHuA4PkC+OxDrewfOtOJa8C14M3OD6zF8wE4UJsxCJ6424mWFrDpy50mEKqbpXRlPtpYz46XzcpHjZGUz6ySDv2FrCnby6QhkswRt+Z6kQKqnaQAOLHXVgiietleBEBPhlJv6wZlWG5IC92JYzr+9Uq5NA7SeAceGkoqCnCenfjmJR7eRhMvZ1k6AzIx0giBSymcBy56dJ9qH34GlpCRLW3++fIOl1JxyisPdjjFGNI9I3tnwII/6svue/XUVH/rMlfTfW//h7C7vVVru3OgyKDukNNLj91AbYX6XKw0b9hIt3tx/oa3m+qqT0ZZvrfDstpMSPaJV8AZIk/lM+ItdjYV2iE+QEVnozun0/xblFTZgxQfF4JZaC2EwCK8yZZ4DpzxXRgs5JdKa6isZedJKccdYK/fJj3KBsbJY19mC8MhjfJwxUvkgbI14DYORQ71kTS/Xp7f0xYEwbgPC5NAs683VOI/jw8FtFlC2JKoaP64nlIcfEmAnRzhONZD9NpzW6EzmmILxX9Uhz2dmjSEegl9qE+CGMihdkXE0QiARgXwTOfws0WO1KGAL2Xgsuh+LhdciRCFNHCpYETSEdvRpEW075ujIM7JtVWL+UZ9ZvJHfDeTj3igLdnS2i9LEDn2u75RexA82lWMBMGr0pCwaztV3OYkHuLq5fiL//rvR6qmlqrZzMJ92ChkwAZRX1VpJCqQEwIXNx/x/3S4kh1ka7D2sbgpIom060VfSZLNT+LmuGBK5CC9vNcAOPijG5T/S7PC42CcbburiLNick/Kn2uw+QXNEekaswkdM6OsrOM+8X9r86ZO4BGKDWASzOwdglcoq7+lpAGJUXTB/aXxxNM/I2UGJaUZygXSxAuMsmANTTbqj4HR5dMLoOuWScOb7kQrX5+e/Hr0ymGSApDd7Y0TKeh4Jnb3mpNRY4E9DOZTqC9lF0QwOqs4pNJLBN6fBJKrK8Y1b3q91nhKGeakR1M/XrgNwYIgD7aMYd3hwgeI3f4By5oAYfR2W2NT6qjJdxgh2+q3P+Mpfwb4cXD7eBhWgHlEpmGzC1c1NtWXPbRvdcjVURKGaRFv+51eqeqB+ZKao67T1O4HsE2jWrebzvTYwqNfTSZq683r/z0FCH0yF5bB5Cy/klOKSsJ6az4BCMEwrgWCLLyLji4YbQyLNYP1JrU8x2pEKy2gT42pIb1j0GWwrF9nRsPDvHaJ38wCggWv25kPuTBkhrfRu9eFey+Ph1rRF1+s9Ark/QrX0BU1DGe6W43HsxndU1tA/A3qsUw9GPZ6rCOIR6+u8CsMdUuAmyUycaBq9zXxT+rMWLAPpHTDh/N8uZ9UmIQQ5GiQrR0gjPKSiOMVTvM8H9zsq8ZlIyZGUpG0hsSQd2fHXM2Po/liXHGA4R2qfaPjty020kuyGMIXH5Eo6IKziQAD5+onoj/Uo4G8rdQyuHNrRyQ57xIsNjMq4itWqMsVOk5YMHwj1u1CvmcRK/XA+oReZV5pM0iJD3JSC+toEmFm1n7g8+6WhGH0GMCK8b2nCvWPGidGGF1GWQqGqW0SpF0jWj03VZw6Xo8hESqBSXZTDFz8xF0cNo2V/pSfV7CIclxUPZWzOLWY0PPbChQYoiEnQeE7jSTj2Fol1KrnQsEdoHRJ0PBPNGVLmjQET+EiMBpa2lqCaG5x4XWK5qd7/fX1QMEEkC0bDgfb3agWg6uMVQLUuO+sTAcUTF3qKem+DmgGbI0J6eiLhUi83RNzfdaqgUtNLKIZ/+guiKrPYlwDOJj/DJmZwGSEjEtRsaIqzMNDQUQ1v/Yl2vF/WpJa3l+TE5elouOGZfymcMpguxvCsOH+GUtcYmVaOa5U0HI9exLwmKY3bQkRr+SdZcRRuMOWyx0PLbMrpMVi1uLwo2m6KYtmmNi0zBdXz/rIdsPhkXLpLe76AmVn5HXEH2wqWLeyU50058kiaNrm+e/PzNwxJhbd9VIGuFKlihwnm1HyWTGKWw93OWyJACEKbyTWHk3T9lYmJzk1i5wMP+Io26EnPZMqQqAs/iRFHbv5kFAuWApI5Nk5fEzgxFVgz2+LuB9OdlHG8AI94lVK8bBKYaQ0ifIkfVstkeW55BZJ7RQ9M5lVE8FraFkNYiGd4B4Rc/xQceJbYerlDNCS9XZVQNVwO4IfN2UOptBbr7ZWuU8kGTOYtUvrn1LXhf7k2jbLMS901pCoPxkGVBKIrE2HB27NB9vdnVIZyCF15cij/FAcyTIKiTlKkCK9BEfzGFZZhELPZsyvskVngtyHgpNT8BBXIICqMp9qe1J3Oy5TAjUpk74+6+rzycgU4nq8A6NbkAtnFe3GJc702m2blfxlkXhH86zW1Q10vhE0tZOt8AV+K9LXLOm53FT99nvVxBfE9R9ZcIZu6R9eZ2IisGQ0/xH1/AcddjbscryejYRXjyK74ek0iiOK02hnhOv6LI+bIM/Zj3cjwxlOdsUGHI44PRB0Ffc5uWqMhdGAkVO1Rpw1aanNWurnD7RM2wf9C+4yZjwwCPcQFpfBMJcHUcWyDbRchHUSWUcClrvsN/GL0vQbs/7wHt53YFauoUrPKLfeCGB7q6TcSudxl+Ms087yQVpQ4GC+uXT05FT8a/xTZNuiw/UfGLb+vDUY90F9WvtM9xboWgk7LIjhtbOiDsG5GfAr72ApGgBmF/6vZC9odKkDgjpt91A+oXzP2a6UqrlcZw9c9E/YCCc2Voj3VDbAQHVC6gsOYzyRTt/bbpk1xfuCgh1sinVkhFO8xR5SqYPvMI8cGt3KdvYh/utkbLZhjfWgnY8O9S2PaBLtofRmsIeolGzuytAONj1BRZssQCgbqBxyMOuQZt7P73A2/MULVwYmkwVZFDmol8gUmDbvYC2mrdiZ5TYEgDqXnyGu9TzuCXlc9a0+ergfM6YZ0sIGTUC4vDu7MDcjtfTjXBY9A56CL5ZXhSpXdyY3B9FhgHewGqEXfE6WdzKTX032ppBcZ7zkrl1i/vaRTnYdM/9onpwQrc4X7aeMmTqNmxE6VPkwg/bQudyQog6uYn1FDJPKWJpQy4SKeLqgTFnII7fglNByKlcy7Cryx0XU5SOY4p2oikR1ZFF4DQLO9AtGDHPXeo34r6Ip3xdkPiEZyKCAi82M5v0LkpJ2lO1KB05tcjvdC7DnkoRdL3ZU5aYmxK/DfkL4ysZZXgHUs/isD+QZq75Au9FsosHpWa8D4lcp2xHv0fYNEGuM3A1f6dI/6BubRKum2HLRTDkqFTaZI/MF6o9MNgi7Uhu2lbbvteYk4Sn+jVzxOfWuUckvScmQtkJhqaPg8BWVRoQit6tp52a/YiNQjtO4LbB/d4ixWkQQzTmt775vEdtqWHPlBqhaKJNl5a+/SuPVafEnd9n5sbFCe0NKHnHZ/ok0OLPoRp9Ita2slexbkC7j87UUBQzt9m0bd7YXC988nWY+vq1w5KOIQEGV35WEOtYeI1tElYJxXqglaJObPBaknGKN2vr3WJu1Mlb5zarOCOSvPmH3Ma1Mcj3sg+B0FBPmUXmarxOrYCcpPwj/YYDMqCh14yU7VFjUY08jEeC4W4eKd0q7HAyfYo9ZmzrLcLWqKupl2GipsCKIRKAbZnujzzsKZcvfUrIpWr5e9vNab1oiaOJCoUqXe2aQG9Uc0Clp1Uui0dqvuy54TumYSbljlJ8cAUM8ze111eOBNiaufLBTlfYSv+AW6AsNSlYmXvDE4r3vnmxJfJVWM1eE1rvqmss2+qTJXA5CqIoHBIM2weDLu+B9PbYra+wh7IovxEGpYs7RbzBWmmwfhY3fFEE/lF0xxIXf3MlOWth6tX3d9ZLTUfN+SgKs6zywroxEb1MniL02Z9Korde5yAV7Qw7B3aybVX+QtU1t4a7W2mYl4k5Pme3GvN1MbNBJt8+SoRPThzWMByZ7sgNGDH2F7aOue7LO0KXuGQEeZNYvCIQmxJnZjm49YZLpgrPI2txvQRwWiwwulyamVh3JAJRxmZ2N5QM6sTvo7RJyuFstsYfDG31vLz6FH3aMID/UQiIfWR67cLbhNbPmV1a3o9HpoRmuglPdedul6wk+JKwiqiMrt2NZs3PHnz6OXVqav5hZZ4AA2jSPlECyDAl1tf5aoFrmW6WT581f+XBNDsBLcmNrk28EQlx18vwdUJO+UE0/epcMdypyea8aAzups5w4V/MXUrRlrZ7Hx4mHD77923rvmWeuIUJaj/cj865XsUMJPnvFv5LKjUL0lpgEmv/TFC1eOb/pbOusJedY2So6lNqQb1ArcKR00Plm9xB/Bzy0+TjECHHFR+ZnCcXxJBv41WkG/+TqCfOBciMYPAXDQ8CCiH/70Gv+A2orO7uk8GiuhHsKHiDcZqVnyglp8gYOZhcnv/3p3Khz6zJy3IKrPQML+EioEAHQGTJ5N7tZQfj9/7bO55CqCVsrnDzTm77qf7sCd1l+PTvYW817Fm1XOniJglf1yQalKHv6HH2LAdLjlwWhfhX/XohAY7hGti0fZKeZhbepvqWTEFUQXqo0EFT24sEEfRhqbAmoSmki8FodskgTyhgrTC460284BUWjBiP2zeYJObED7q7ItQEx0lwC13fx77t4zJPQZL72G+194Hk9YxRg4Geq9nrlncGoyZEHOGO8jxOmnmA0II8tyWgLBhPhyjuK4wXzWvapcN16467LpHPIfXZxtODknYslBlJzrdCOztGSOyfJy7WACHdj74qzM0eAUW2uDVd4PVnTC7Kw7mS1MHtGkBpKrJz4ubEryN6V8lQ9LxTokUB8rwoaiyGDYJc9buv5DW8X1B2PrbCzl1oQ1TbK4h+W+uLqajglTrYi3nl/WRYwRw8G8w5oi8Crc0erDdkEZRc7SOpWvmmLwgsudqtGUQcWYo/QWIn+tO1eRQNnIPgQi6IgV8pZfFgmShoSCnURaRX6J2QDxSyZKOyNJHG7p1Sxv8Feb+RGEsWr3/moxlw52z6cLHjRZ43c5r1/vhstrOttcceI4Ccg1eGYDv0ZjnAtfKEGPo4JmMG+HikwhG3c2jb95Rh/RJpzAjxuNxP0+EHgpkNub0fJ9P+TlrbTdVCLypQo+M+MNg7vhvZzd1XbdVGl+Jq/DiH0gFqOcdCvvcyyvOikIESEnxAODOf/Ms9jYgoNwqA/Z4+jbwxw0ISJrig3VA1IjZtFPQQnb1W3INgQ/wM6dwEn3/AbQiTNQzQwQBc+3DY7NKC5BKvRUd8vLp2Q8iEcZLqi8JDD5UxE+sDRiCqYIvJOVRHLsu/TtTXODoDqLtQhLop3RqZKPm+X7muYKh0NU/A5rYcmc6fUQKr2dxXaGjdu22M0WLOcW3oStlqNdJV7d9UqjumYUmNFOVvH6J5+4DGj37s6mIpuV04A15l3xLcoDntwMId/G9lgZVJfB3sTZkuPbcGeKNJTRdD/v3EtfbzheZra8vWsT9PdDQxVJXV9MmzA0bUWE84evINUAt934P9IMHYwI4tqT0PSn/DY0bkpYDwDMy+1lhnIPAKgBLePdgYdzpd1b2AqoY4/xdVTdt5UEjeZPAsgKgSpq6HC5wKZJuHYWg8xQz60wy0mMPynGStJnaNLohKYEQ3nrwFx5ytOE2O1gBsCIx3A5mWb78GEsVB+BxVffOpau6jvSjWfvAZt4kM6FjEm9LZMv7mxqlN8l5JRzwTA3BHp+cZmEJodPOuBct9ajju6ZpZGlJqK3u9mjSHbGHaCkNZfMOdNTe0YCuR5/EWnNTqnOL/VN7Ot3HhifuD/GrBpUVE5cMGiSfUUuaP7cRDQmfHVJ5yBjmYPRvR6egGBkF/7iBKOVs/AvCa/rgjjrR3RVJBHRbPcOXHhrQt22DMe23itmuVng8QqmfjpVVDtDktFtgl7PWqZCiGue+7P/e3Q0SdAefBG1akitjD1NlV4WgeAqELALY7bTPzabgzltb4Zv2FqBI/UXYEr8PkogTdXouxBXbjTVqSXS624r44OA+/DvGGaU7QixlsoktiOo2KkLXgRsKdbalaMk2t/v/SYrABePBn6v1jl1roByVrvaCkCoALGCH0keQdp8l6d2IqbOVaRNckMuPz0dGTtKxcrCTg096b5JTWnnvjLcv8cHmBUtUapzTUNX3LH6MvoSzfaokGKWhPUN7iBgb+ffStA1MCCeOOSZlvXhYZthVYEEK7rYOdqwGmr8+Mql2JnsNkCjGpdqrC25zW5mESnXxRbZXJPy/3U7kIEv8kS7O3cF8s84MkNV1oPTNp7LpAEYhDyNw1Du2kGjmA436fn4v29tsYUGsiBe1QIggMClZm3N9PiU2dTM3wTdTVciAI+YkIhFkUoWAU9quywr8n+sAGJa90WeVNc4lwtRrkK8Jj51GEItUeR94Z2fC2oFXM4qpXbwPgD3tj25gBNoJtivDoPfvqasAF4VzXdumn1xS/mAEWopDmimxwdAtuxu/0F7nsLkGaHaOqRdcK3p5Lkw6dE17YPMX8JWpSJvoRz4hlf722kXBrjmMZS+5uRN0KuVnmNEAQzjV41fiR96ZlhQQZLmbNpi1NKh5MnOyYQ2/LxK/bsiGAH+TxQWkLFvV+taShfCqvX4Nq2mbO/Dm9EruYdueLeFcTTptUQkJigMQHybQlK2fnrYGAEZ8ZixSV4pOk6/RjQIvQKZGVARuLhZTxEhpLDUFP6ILRkcqhkYkAi2i4LhmYLEQVzLpG0K++G9jrrL0tRuO0Kn3exaJO/ifNg1RlGlu6NaKHZfEAtmgbc4d4F38pbCPITHy+c7w+/ZbQCTgRd5mfwEK83otLXnGOvObTVLbmVgeixbXmW7c0mvjiKg44kThzpZ8Mi/admuTcceRwDyoEXIw/ITJmXA4ur+MQcDAp9CduUMlA3Q3ZqpHE9QpiZ9fnnToMdPU4OSk18VFvP+gvtdI4RBBR7CulkLhnxuaMkJmMlvfxmRU5F4THB5RpT3jZyTiRs2YJkJmNjtKpsWgeWLG3e/7FMQLMD0YIddTGbqgH1t+hq5A0SRkHoh3Q5Spg+DMLmG772byFPp4xvZa7mHaKgMV87g6HdIPcHnci8KIu7YPySF/GdD1zB51akxCWeMQ1HVRxyrSry6Ng2YEfmFC36QS2yb7u9sfUmVx9K99+fHbQsWAsIbM/JwogS48AWhBUwS4gH1vQ+KESAEHyZuzJ3z8ci14+HUnqrU3JdHTqhSxM1EsTZRRVGAX15xxI0CvWFr29bumCdMbSOAxczxvWma8tx2zar2OEcDbleIsYFwmFs1IP5itcD8faIb+gsZvowfeAddBJB4N5zPmTVdnAqRSFVpBaPVqJO/yo2F4/EAQDtDaYZGp7s6TXFrA1upGMrIDkf6Gzc347NfM4lLo/Y5/j/c/m4yNPW2cByLrUzhTUCRFOuXLpQ7HI3iHsO7ss1wl+XV5jw1WykTHIwsbGNLY0HUJMKlOlp0Av9nhedze33Cyrg8KA8j2M5xV10peOgI9g0KbvjDE1bsEvPA+WN7gVCjN1mgL7RwmwF+SuLVIqWNSk9LXIuE7rQb/tX6tkEBY1ZcnwRCKOCX8RI8zgJ67fKZTqSB+3FaZ1l4Alzn0u19yCtxept4682GQRyCJJr001H4WRR0wyyprFybRWhH48+WNyopBhJ17LqboaRzLqZGAoTvo4Y/F5XSziOU61SsEMYO3ZMTT9ik6Gsn9GKzuo/ShKd3yszxFSKN95RaMchIJ2nCMkDTosWT6nac2ZaLyCqbDfMrbW7iAf1jodCiDaA0Tmda8OVnKhM3FFARAeczjDIF0SAvcug89ukeFgfkfrlVE3FmkTRzGMENg8vqo5MhUZHI9ZFNulZmrB3DVW+B+yNX8yxvrF9/D+uddT+jsMvnnQWZOwORtd7sNy6+mkquFAiAVK7dkS8cgpApcTI2/am5z2I470lt1mddzcarc00x2jl0XbwhQioX3ZefrlRHnOTMZNsSNMgn3MJKnOCT1oRBBo7t8FMNZr/agsEmMoc9/FY20DqVJBGVmPLiOzh3qpDNjfMNsq5o8yFhfA3liTETJO3vKouzTxqZJx0lo+hV7S5VwfTGNB7OUren9q9ayuNFd8LAOSH7DxOSs7XH2J5wPRkWAygUB+fCQZwIVBaIpBbkuKg/CLpApjA8mg/TKLNvkJFuf6PV9/+IlWVjTO8c4c9Hkp1u6hjxbZQ+yWSW1FIWh52wGjTHbL6zgYE6PisryvMwTfGXR2gSsrW9Bqich1fDzRC/M5s8Lik3B2hunjMxiAaJunVHb6eqh6u3RzrAKDQndUWitfMtLnO+qlD7QI2zYAajzk9xuf7MqWXLfNOQWr1ibOZKwRHii8NjrUHYhpTC5ZCVjI5uhehwFvm0puaFDq10CHIAqbMSxuy/lKAGR+9/h/X/EtqSwUOR64gppia9YBNuOXDWtcPRDm220nUftBJO2mmIZFIeea0j6Ohz8uHkAQQbKvqcQP/55uDDRZNgNrAUFvkHSS9oa11tYn4PIxI/8YYNKwBy0pHzgPNOymQGqNhVYK0s+N9Ta8p4P/lPJA9vluydRrccldhlIvQ2c+O0TvKEgOqqpwBS9HcNOoIBW6yWAuiijHX/TCacvFAMSbxvughR59DdYK4/N7g9PJbQws/A1RUi8yVxQPT4JBvNpGInaGOY7gYBHUS/QysHHriXtMpSdEW4uHUZJizVBnT/YOrquTXiV4AFMnS5yzL/4tBB87xhRUvHp949jcl5COCOw8QUIu//CL9LIST8QhuV508UlJVyTe8jWS/9FfVAaEUfs+thpo5xreo8Di43t6Rv1pQR3iwTluREm2rAvxrbuGgNoe3oa1+2rWbfExyRlB2kw5GbORlUnZbtocWxdPJsK2uutpmRNh1eP/5VZVxeCmInX6JuqEv5j4ZMlW2QjEWvbM5kwPrGo/lkB47RB80u+UfKS+3FQhnsLKmeC43dfI+XkwgfSfmrYJthf41lAs9pP6Kw/BJMzsmeEITNCDUWOOcnm97H/A+CeudcrdlO1pUaxfJNz4SElXkNnm1pH3b/qZFFZp9/RkDdA2/7Oz0gEmvURmxPrhvNvt6LZewIADCOXcy9V9IrbOcjPVPeoB3z03q+N2BtxnTF2bZQD0ZscdXZXKi6j9YOzbq389JBuZwpnAPtntG0ENWlASjDZnpUFDZ1Xg8G9pHzAgufdv8W3Civ63eXHOiKPxHfUwWkDSBHMGRS93kVyg2y6jCKhHFi8wux+kplR5B+egnrxwYXn9sXfMiN/Rzwaz5e+ZD2lHf0KexA+waaGjShCOqGnqTspgeOiOMYjzUhzTynJ1exfKeLfi4y6SHwUo7z8y3kY2qQGqSn1fiwuRoyMwfRE7ZrunNngG+UyPm3WRAJee893j9vaa5c4058+tq+fpVio8JtTks9zaQ8lM98zOtiMN0mFScETE4NX/72qqaxzXatttsyobLSIPtDhz34djeESdbcGVI+UiI3LyChUUxf58TPUOUfEhGtquMq9AmX9AvgdsZvzlCF2ibV5tQBBCRBnFq4r7+jr/bf/2dRk0GeHQbM/rq/dWWDB8IfJ3SXh9/6XIJJvyjvZf2j5YOxfn1QoMKxVIhv00AIrhtgNw6DTdQfd3QcsAD9kUDr9DXNDnQ4At2YJhHdX3vgWheJUEQ5DdQmuBaHs1UUUC+9Bc0FfUhYu5MAhqpucYMwufxNzooiqrnT05FQ8IwZg2aUVz6gmw4HF+yApX6hWlRyYvmoxFnOSfBGxbgm1lsnKlj1VE2Ubj3DC/J0JDiasG2geUutFy9lDHlKfukqLmVtZHJMZ7y5irzxRj2M7Vgep4d011iMRTxOWguZ1MZMeH4Z9aqnIbQi6I8LBLnB2h1vcOSREVqZuis+t6RHmP8Cv8PXWfzHTsp9LocQ82VcvkJ2ESOc7l9+4dYRlctfK49CsO4SGKSZ/OnO2pH4kWVc6571jzMQWJxjyGxCC9eHQAKfW07Ekd1kB5V5gwtQQHNfjrQTo4K1hvFbntxvCxw99GcydZe+1+wHVPB4J2KNXHBinQKSXJkqs1+iEnHjpOXncLBiEIiLTyKADpJ2//rGku4cN12oabpQ0SxTq+FokslHA5NzzQU1dqzfSTI+0PyB4NXB6s+SyXZNS40W3QW/oZK11BM4wlbU2jSrAG6lfOpQhpqgOX8xCpKLy2yWVR5dRW/BlrcA+2XBpE6to9H/LhVCIZVOI+TW1pd9lz2eZnQLXnYs0x+lGONT3ElZtv1YhbXcTtRBg9nKlx7+E3tikGmyl1t47w6Pds2z1Hd9vJRp8HRWJLDM4powHuLN0S3QoBLUl8cOZlEu9fp8ywblPHpD+otsmHe2OjPGlbURyQowGcu8mnhQwjPpoPDHBIYf0UamNOanJh/o5XG4DlI4RUQgahIi+P/BFpif+facFX8zuwuZPRJud1bLW9/LRFUTeCjU18x2ms8gPGB1UfV/GM8JYyDD2WWTJBSXjoBKudz9HwSQn5M05D2UofCmNoI/rMjLmgHW6mKkjcHljcAgi7t5qmDAo5gBgC5V72FsRWBS+oUYj1pWVTZ/f1RCw45hanCXts3z23YY4jiZBqOLZ7rjZ64hKes8b9mf7JF+dTlxVIdsPwkrzrcHYN/fwryyWhbrhBP1nuDo0T+Fg8yAjib6YT3M4/o3zl/PvWMbR0FBNbpCKCTH2eB35KBdZDZVoAdXuYN/lOBKCQVz5LY6oAfGwGkcOtkNR0xEw1IcGlG1wLzorbjINv38EpRfirBvlOLt1RZDqJAzi9Ku/EqBQaMgl4awTcO82pW/o1ZX2ZtT2k4vcuc3W9ki7IO0qpHqmHK8NjQH03f26WrvVZHw2yG/9nFG6c4gKCXHbYSW6GzkQK9+f/4157laiXpGiu2xOabh2K7T6MTOv4o+jXR7OmsVE0R3G0U22zqer9vJUR6dOzBY/g1qUC76j1Pjw/s5PaoL4VAcHJ+UF/hQJ4U9K0bfYeANwQ2jN6Wgvi0zfEFt93STjP/g/BSJRcrE6DoRHXJZ5P1FOm3avs2nc8Y4ZPeVkyc+O8zjPFkuiOKXHL8SpS+wwG04J0i2JDxV+huTsG4wmxS+d3PV9/jLK0kl4kTWvVVPh8a4zJjljnH5jS0cnWm7+cDuY1bPStl2BBo78Z4OcoY3wSftvyMj1lFMuE96zJ1BetGtD1t6boEc4jM9JvDxVQXrJq9HYsKAzdOf/OP7w4EN7bjC95u9PDabEZ3I8aAbgT4eEx33nWddaE6iQ0YT32NQ78iDIlTpbiH5u1jyMEETtFL91Tq4xAKKGI7UMlshiJNAd1kAuwfdU/EMsaNG0rXggnid11TnqwjPZNNlZe8LH7a7UtpiL8vqfbWr1vtwh3k3eYHPu6116gGUyDz8qdrVuuwF4vjiMUbpS5Cb/Yl/sOCwuEm4NnV4T/1l8XTmpL6VnH/I8Dt6YowgZQIK+hEiNzfGjjZdz8LM1JIjDJrVZ+0wJNkSl/yREeTSbpNEYHjjaErDjkoCRQr9jtG7q5uAO1Bjznj0TBWm3XTSFbExrRT1FT+YuhoYQEaN+3SgfqFuSKZ9OLlQfFndRAIgMJQ18jqeQKZ7r2Pf0Yr6QHPBWW7wzR1RdHyK8U8uUT869oYf53ZMLGCq5iH91taUbQvWl914QiXc+5tbctkQlwQL2z+CqmWBLLEOLdHkI7QwasEoGBbATWlzWFLOoYCLD3o6dmh3qLfr3GDFsL9/4tIy6E0L+jAGseWcUk5D9ifOqzsWKPGMXFqdEgSuq2F32x+nmdiJaEmRn5w6FktlB0W702IFz41YDA1GZFKlaCvxOKzirvAvtlLVRbbsCfsaaJhvQRGRQOQGGirpjWQzhrBdAGW6CMfShvdOgOIM8dwioEESHeEwWeNSV8A1s0BfOmR7rZNtXJfqKR4C2IjUYpfcE6Yoy0VwS+3eMx0iyMWo5Iup7qH4AS12TMy7W6uMDs4THtnwkL9/lx9doaDAcZ9WcRROSkUCX74ICRXsKFAe5lJaFBdVzkvyHmjtr20xI8O6opelrNToP3/3LP+2GUhvbXrwDGcRlUjZPe2KprTLglpW23Z04gquKVW3uz0Byy2PpDuXZjaGQWla+dGt4iHQ4QDJAMh5c+x5BWhc0axktbitW1aYaBmbn7lj/WyquDO4AGlgFX+QrZr7IWCsXXzoE9YuAA34r0eTibPASVdCBcz8cVGCOkAc8UASKU1fs+L9EZX0p2qTJiPKmZzd+s8eFMJ6UQAmpTCmEvc38hLJ4i8rNcfa08Y12PM7ZBmJDL3eJSet3HYftwnL6HtMSh6M+cakAb6Ef8VvQILO9H7TWgUodWqVnS99E+kEFKlJPA9GQ9S6K1xV6Rs3Ef3l/bvFDLNJrf8v0bmli7uPESt6RHnDXSnIXQ6nEzmSo6MlpP8zpvPUBt2Gx81F8oNgmjLqSZHIhZvLwMxQfpNArc7iQdmrJcKUNTHU+2gcmLM7mA+T0pR+Q3Hms2RaxYdazzfC5vEMrTTbaBNJc9xn3tqCGlN6SUDm5VMQXtf+nYSvxC+1/gOHtMz6nog1cx1xDKMYrQtMkjsOPVlgGSbHdcLWroNdmcifg1t5oIleXESCGWNQ1l738EisUjrrHTAspSPP7u3j+Y5dr4r1M9ex7K3Bi/+5spcJgr6S5+sxLTdKeR4U9Q2G/wWaMEw7jiFkrLRhtCuWHjG9RHBIe2Rl1CupsKj/23Dw6ZBTOkRAUog8aWxuznZHWxpwvDqRh2EOqfubGXH2qa0INdziBNi+c1CvrccUs5YPTWJdeY2HyZnY4acybp/w06uiN/efSGV4GlMTTTKr2tEzyN/AkopxT6UUwv28T62PC9AnNiBtT13oI9JGyF5/4kMbPtWUM+r7g1+OpI6nlN+2mFrl8riKwCZyHGwpZvpS9Vi+wdT/S8mMQtSUiiScCfMLgASOUT0M0IgXTC0jU4EHkwOmBzGRSyjKm+gAjHnTnSY0RRSYtjYHEvsflTnAoi6+KpXyRabJkwFazNrktYONm90zGT2agTOA+2MlwvPxS+NuSsFvatECYjlO4MGt1HVizo/Pi985arl3f/dj+E/OOmHLyYSywdCbJRZsXV8/35cnOlBOOlzmfTmSeyNh1XszZgcc8BXFXSh+R28N/q6xmDsk5DtK/v4E2+c1KWfWEdnDGUWSfXNtC2h3hHQyob+URSAP43Li5mYG6r5JVNmyIvHOGMhJ3HbTH6FMwinaHRBpoF2quMV1PPEl9YFnKDGYGaJKvVmNB8C6IlXhk+Wo9ev0PfNV9JS3Q9dcj1UxvPCmdxCUArETuxhMkVRIwokvMTBePnJmiOq9tifNdt2KtNUJ1/a0rbs20O8l1LfWYOz+iY/zaJgnoW7bjZpCGBQL8V+ypN4t+WRG/xyTRxjJaZSuoaqMS0ZW810LABThB0WWhWdPQlpVk2UWw8borAsA7NnNgIEjgeubT7oNgIh9EsmzZUL59agndQ912flc/MPMsyokmWJJeTM2WYD7UFBiL35Oyydpzn9Cdx6kO1nyYigAyfu5omSDFR/Rvsm6+D+5pjnRHtNsj6bv8yWK/x0MtYqyzB2eaeHVHV2MO2Juxqys98qhF+3S2xqKBlvTNzt45JlXU5VKbuwE/olz3pdcF7+XhGf4XBYTFHEBgvTMgjaKqsghnymm0JOMvvB1G115scB4yQtBmi231wC8in1CX1BRztZP1chyAW3fjBB6O0dTM1ntPAhpULvIDFmr6J2ha3rk3MJvMdCbBiDuL2ii8/IyE2skmlVaI2WseTgcm4fVXsatL7TiGANKtMku1FFqTx6CQJQ2D9pBRS31eGUVI8YNfCNzmAAAeBKPMT25ih5fDQtiY4xwgW6JGVe0D5F1LpdLlKCcQbufGm4US579tsPVnQbhgrFL0s35fnJNq+qqyMWGC/3OZuFLXqCBkpo26zs9woBdpaQueVHXqdjXR8lehcrxFwXBBJ+ZHnkeBLqp1axgWum1BmJREuvvcbsxAy2ahe8r2oHpOXHb6h+PUapJQQTugIxhQp/yXJCD4DQmCvDblMt1bArVgdbD4oZT5ws4zohLvQDU1xK3APz99Lb9aQO4bLjA+a9gN4bxwEscj6FXKNQITUIGTCSyHvxf14nJJQBqATYASf6R15o64fi+ub/2H4jBbazOsBm4ep6Ap3W8aZwrkHmW7Yugy4bTH8MM8N2KkNcvqK5TV9Y8TgMcillcd59xv39apmiW40Mr247lzGMcUweS9GD5cLCo/UewG1WyqC5el9lPaL6oWsN4xzLtvNGP+hN/idCrzGn8g9Vi6hBY+CxQoYgJdghq+rDQxmFIcbqTPF+KqF/qokBrEuDlEdJnLKu43lTk7vThpSoA2H+hK6Wukh0yUbhd6QcYhereoISrwF+eGnLexqLRfboeHMilxB+U6ozIHL7bM/DwtTGuc0Q2smGINIxUgghRJaAONKXVjuVffbMNy9BwZildc26mZt2l6I7NBJF+AzutojXu+pB3QBesFe2s4yZayYGDF7zwn7Z3jJPP6HoUirUHL+fJz2EdD1jN2EYAsffZz5gjAO0R8UXqPp8y/Z8TDtUYjziF+xtdAUkIPQspTtBAUyWgMXyXoe6i0GB8/gf5hvHRXQBln0GxY3ZWYe474oXlYoqJlZIUKDPtVKlUzQ87BuGTM1Wg9XWxPbW5Q7uNNeXOB3XzN96eOgMVxAqjkDDBHLSKRLT2eG+dnO5OP9tsODc3cAuG8/De73TzdhcInn+QuyoR8h7q4h0zNyOPQgge+0SiIQbQYgI7/YllQ3e3F/L2FbmkfwL7b947XNhpFccDtKvwfIkGMzfRiJHVrDyxFqG91oXD2rM6CGkTz4TpKqo6ouMjSxu42iSdgQMEsUxY6iqCkyEQ4BDsn2gy1OTAvnXvngipfiGhSGnBBVyh8P2sbwtY2zI7zp+xfPbGwp0k3+EQZKFk01JImUwIXc6OIgXzjWEVMk9g+NcTKdnU7jcoTIhtrZ0DuNidk06dqUsW93XIIfXS9o+KoFwGrZzhUaUiLzQd/Cm3Y5pvPpq7hmp5yETdDOGHubOwULtuxpSFnqzgp68yvQNrBU/PpUUP1x8Hd9TyPg8EE3JB63YwRLB3f8o8Chrgz94Jqc82vcEGBa7c/liZQQDexoedGxPbhCP357lXhwMAoo9EQJe6frHVvYASQ51R0hPH99iUb/ojTGGN4GjJbEmRPfeVg1c7WPLHc3Dqgexgc+Yp7IdJkdvL+4NCk++xDZVChhIuZhRQZtkrnPORHOIwCdoPYNiEMmNUQS+feUVtELujaW4DSrwQ9jAZqfY9qc1GRnJOiD56uN3VDsj6DXstv4bvuEdcJmp7VM407Wrdg/aFzNINNbCvwYMNLMbHolArVPSc8a3z6ArmymTXuRohVRdcOybQGiBZrOtMG4xqeYNztmCRFEVAui1xl2I8/eKx/fGXTO2uBnHwrBPZR5YhTXI44G88SGiJK+S06/TJh8D42AhTV1xCrFdvEwNVEkHLTZ8ycX7CkS8VTpUtNf18YyCPbJMWhJHD17WoNfhYzg0XoWhKhQwQdYgtl2Hry7elZGvvb2WUUltT20IU01or5q7mF+QZ8pkavh6gO57VAHO2paahUT62c8UsgpPNMLNyy1X2Nafl2z+lDqLNn+dKIOM7CJlpS0nZ8/ikLxc+OWPJUDZyilC74+Y/d6xfoD61OWfdBDyLU1B/uzV7aloFd4DLYh4FQ8xhlHyy1FbiwY9IXEwtp0OOh9bmN7JJ6x8L6XQZ7aOMYnCVEpPuMDhShmR5fLURJjXgrf/kOApgEX0Y+znfBRzM/30zFbLPmQl0WZqTfc/4MvdwoACpOWzAJqXIahvB/lwTB2Gc8FfbCIC9tUi7xe/1MgdQGlHlsAc4tS+nUs1TTZnhcQ4F4IvUA0DKrBW+EUTl1po3mt9exrKyGTYk6KHY5FVyQOE9nemypzuxre9JUPJcaPIKSAb1RV0exBo1Ug7/5yieqDWcgRWgEoaoonfOKxLDRVbaJkYbNP307eYYSE7raLwHSeqw36UJ66UJTiQShae5DFmE71uzYSE4FkX1qDBRLvzQ0AV+QTU0uDgejQaqlGvIICWs05Dn8cxl5JHMAEfkjant6AjV3DHuDwqVyZaCr/kTHmi7KGqUeXGybAi4QaLx+OTGg1+n5WQH18EzLntGfxDKfOnGL5iXt6jCYnBl+ZTcM1snXOBv31laratAbAAXwfJ4hQC/XAQYIJRrM5rnXgl5dxWL+YGDsssLpzTRV06UAaCEFwdNNgV2FDF6J7IB1SymwU0LPJkvFl5lRv2ZEUcR0GFMxOc7++trXYd4uPxU93ujhyN/TzmyodwkbTBbRZqboRQwjem4D7oGcZzj1J3b2GqlZQSIsVWROPJC4Pds5Xe2BBjrrcsO1VBrbtfpAJOxgsdhQRpe2tudW64RCT/iDrTD93QgOFoQuyRaXghofzGmsRo/Rola1mzPLD75QVBdfrZ1yhXXcLGurUaSguPiZm/RqfYo4CvUWz6rMfnemFWUrAq1pPllesl0n7DkC053EZCrCsgdpQLHKqhp1TaMbBa0Xydjj/tJxw57UuzrHJvZrDKu8h+g888wVYRJn3Ja4XfS1brkfyyXQYvQAVp52SmpejhtF4NVPa6mmp5z3q8gSOPMd7zzS5PbDp48iSTCKU4VmayjPlLHbDcHnWvRHIGi7DjT8imWABJyv2gi0PrL/QeJadx1cVkIM3pVbNAFp9VRd00+UBpN2IQAYf9D//P0nn2tKDCgI/mDzEhTd1aeM9aLqNRIMp4Wj+7sVi5Ir8VqDTjmFgsQ6H428Klc+VLxNtBaf34T3Wmjqu2w8NlkOaXE4W64WugjB7YwtBIvTQhosMpIymMNS8zb4u0sQyx2Kp2pe55aA/mnqGXESma5FeZV7kRK6ab/1mBRqImZfFuSq4an1cYzwZfdF5MxJbZ6RliQ9axTw5ndK/ApGpugu8c0C6+uef5eu2q7ofWmJZvibcHPGNMa8XBrxJi34rq/sGhXrYxEJse5BzQqgUnwDuSxYpp8J+9lmocXVd2fnxyg2VB8yJ+02HAMCRsnbOwUhzoKlpuBIGq3wjnz2mzhInjU3s1JxsmvxJ0DpW3O18fqs5Dc7OPwvF3mrKMTZRsD6/tzsOeS3HmzEHgdE7Dih9Y0wd95AkWYB6LEibCDkg4/Sg922mPfpsNryy5Qtc6IxJsKfTp+ahZaER9W5GTirtp8awbyLGsuje9VXKEO8nab3PS3sdfS/6M90tGXdSg9ypBJtdYoPLiyCL4IzELtVuMxqLUpvL8y3pTF9LQAx1cDvNK8KSmkTt2umjRUl5G9G92I00p6LTcCJUTv/v0L5dVzwZRNtNpUIAFPus7LzfzDSlpeJbQCwuQywBGeOoxAYJ8UYflL1tGKewC299zaqlaZB4vkrEfFyvK0nrExlVrj4EK9JrztBIrY8Rn1KmCvPSZSGIqe5OXhxVTjt0qvDd9ZXU1U4KU90+WqpcE8dIvy6PFmzlZnaOABdzG6RysoBR5G5+FX7b7nBoUEK5WdgDwIipMacwsZ3ptNkdutx8Rv7kZ1iVp2egGkuRPk9JKwY//TnbTak9Q3g9Pz9rSHNoG+S8Xhpjuj+bjxJfDx2eCUc2v12DIozz/h/8TlopgPNQCEA6jl52FcQAzNHzgivIYv4gWBqr+QbUBo3+93810n3WN9ZHqD2f0UtE6mLSgFs/Q/hok5iEpnm8WLPs7d4nKHWWS2MSGNyX/X5PUmVLs4loKtDHss220NuiNOq6R3IBn9REm7J19UNRs2lCnyBmYqzAlSUYzHASIH5C5ahtz+o23RF0m32KoOVMhvI7XvfrtANC87lOg3e3kdB+H8sPzuRMdog91HQDsvXZz7inGa37qdTn2K1fuIRCOhALjgzQP+mimcv8Hd0A8GpDL9MrXOIZzTPb0eo74b+vgehbNs9KHIvOwE2lSC2ok7xoN6Syk5+M5C/pd4zfUzRvFRavsudABrglhkRBa1E0ICvkVyno2pS8IPhMbzod5F1jQFlgv0MBizEx0rAd2zmo+Oh2OJ/bBWYZ1qN4+DNkAcuSe8/13Pxai6+VASHQE9h3T7ai3AIPlVvn8czwSCiLQwBtCeBfJvbKoY8ADqTjb5/9mCvGg9FyiMtcLWz5XChUyNoS5P6xGPpaQykxktPSl9eMMIeQFTC5bxJSiQ5rMqzxeyxGISM5T4ijTGMjiou7HLsgBvODyQwPETB7xhdXj1JpYz+jz0uNRrZ5vD9EKN70EBXwyepFuUQhF7n0RM/T1IerrC+0VrHJGqYbH96qSsG5CVg2z2YPH5XToYiFhyU2U8nS8ZcPfs18QO6dqk8EDOZAq3rOScpwZdZ9hLIaEvDmDXy4gikPVKS15asoRKTWmFbnz6UzWkFxDAaj/eTJpg8clzjTtSRsu6KIREPYpQrWZAsrvDqHdAM47StKR+eKWM99NfmJZGnQUDKv07P+iF0zmnO/KKxd6J1/VisesrOfcJ9bYSPvEXdOihYTgbOq/B1KG1G+hgPp9hRfi+6oSa2Hf8j0zaO67XzqMdi1St7ONWvD14fjxx8/0E6DhQSLaRtPExwNhvAd5xBeJ5rITd0bC0bBKW/jOAuBfViD0AxdgkUt+RNgiw8MfyyYOXwMvXdp94tNsHEJDzV4tT9ztlKRRZeeg0IAUTUhbwvomqqYr+p/2qAV5XgLeexB7K3r83AtjJxd3qQSTwGc7+yoZftjmHNWH+hw64kWbu/Uq3FB35k/o6WBo0FNYsrwwq4uJ/CM5Fma7uiHaseRiaDqew/4V0wDBmLY9x2YfcK1Y+Z7SrF8kR1QhTV77Ln3xwLdvrxxsfHDGdg6EEoETjmAz4/6Vsep4LaqzD9kUrt9yVmaZ5zVsd0+q4Jxkj+LtGBbavA3SAnk+yrTC83bgwvoy5VGICfCh0UjTNtzLgL3V3ke3rrGWcLo+M3utA5RajAzaJMD1O7XxZQ72qDSsKBtyuuclU9hIlE4LzdmIBgYi4CAupc2HQTJeB+hJ6JuBku8JSzmO3cMKefPsM6kYRtI2rF1REzncl9DU01mGzu+88qBrUjZ8sU8hh5WlocDieYQOzHytcEOjCXrn7qRiqPMQWaicAyrQ/mNZsTt0W+PPQ3znxl9bEKIFpRFvHw5YtI/sj6Xeq8LF+Hz5CD2Ig6y8xuf5wwnxvvvGDleshl0yStmvQnebaLHJazh6O37GEKl83z6QZoSS6wnWZlTv3el5zk+m3+wkroL5ZHa+sTLnJmT4lM/D171eOxPIczfPci8sdg/3oBLQxrJjxsUvy6tgSS3Aq0FV6Fqmy8dKwUUKJt9v5erV0CuDuPS3dbqmAj8iUS58aAm0l3DD+tiqXoGado96kAZnNmZlHe3arVdikaCmdFbKYuYDtX973ydzYQxSXwWzDw+szMq/wW9CSxuKd+cBgEn7NN2FVe5beCJh5REQnS+T9dLvPeuEirXAhI9Jj8MMKYk0bxsPTKBOJEsu7EjuzK8FfYup0Xp+k4sACKWXvQXEcLROoCwA3hCdvcaJT2vJGnrGg/7MU1LZ8EOIcTI9NjgkMeYOnC0ThSLMo9DuNyvNIWYz05DR5tGjsP1QOUIjaIbBizk1c2ea+mdxqi9i3jwWUIlKjOg7DQSar6pYP88Co7QneedJpG7NUxMIzN35sKGIyyQVVnvIFUFRezNNPcZQqAHWSvAAqJGQwOFsR8iVi5dCS26CCFE+KrzdfH7TU+i/g0rBL7bvOkXfaMowl/I6d4AqpxG7U9buCG/wCyzgeg+kEA5dIZ9z+sCinwAD/8NlfY569emNjPePz38ZFJmS6w1w/0J1rpzYeD2DoEthOYuszoexqgzlNAC9yF6D0CPLrZM7jqwsSbMYA7BfCG+zqHh66VYwP1X6xud0b6JBDwBqPQde7aCPXh1uAnzHea+KFXyGT/CLqQYTsnmmKy4MXLCww5ONQR++/eDQB03tu59qR1VhkfUSB1Bj/9NIQD5Nys5w4AMcWPMldX0rFot1FF+TADNwMjuNsmx70NiNNCJFQTfGqCIb9vDBwy8erALjghPCnUTxcosCwRPSnmMqMFw+bSRMoT09YRzsynVrJRn4bguJrmJE5ZS2NRn2hkIO3qzqcqo9h16dak9S6ledpBgYpQzp/EAV/Y0RisRhmHj1HqfbW/mSqQU3a8mlMpXYinI3GzW+eZuGfCSCnBL6xofu+ycqKP00WH7HwoZDK2FGSJzt/Dzhm0/Dg1YH2VKeij4GIyEZio09U8waTFQw5r3JuRMjaIlJF76oiB01eaAtWOz74lMRdnL1Fi7T96IkJMgE+kG4D/QmmzytMTeiBUf3SSkYlihJ0k1et3AW+mE9nB2ZehkxAVl4992cu8Rb27MY4ftxrdtlbI0XzDv24G66yWpTCSQnABEiU/gFZV3KzZHusWLeIrO2llbYC5KSdyHasA9tYLiBmZlqDeSCrOsD57CSHVaCZ5NySEurO4cQ/+lVkDTWuGKzDtE0HUAZLhxQTb9Q8rAeE1iS6IyXX9MGc8FyoJ/6qwai15TgdysSd5rLZ1PpdBkAbeFmIlFLg4BkUY19He0FO8hWgl4PDKqgW6h9twLbWGCcnKMvs/kFxDynLTk2v71JkWwhE/7dd2wMVmZVV3D0KzVsq4iU81oMPPqUTid2rLidZGI7eGntbFOHoYhc6lJcjwrbtabwSQAAZfy8ycSqplroLe6lZ1ijOeCEgizUYjLMq8gTTLKOtmDVrnfL+pA8ab/+gG/GmgpbOxb4Sseyj8X58OI9wZT0f9LlV6ZfyVSd0sFiYWf6AlQxttp0O6X2px0sJYUB5qj+QlMcD5U1oIl6DB5ypj/T8GhPQVZEtArdKQy+2Hmiaa06g/i/w4A2nUAti7aitW1zz14mAMfleWQXioU7x8jL6bduCxiedmGckjjYoysT0CuHYO2+nuQyGe4TNelssKVWGwyMhEh2lnJkaX4MR43d3v1CEE2VTQ6fQrOpevOuSHrsYg+gcxUpXP9cJgABZMzY8bbqFqfzILQYGiln37B0kir0J6OGsTNRvxnoFg6c6e8i7iymSngWS948c0IZQ6fmgk4vERVdv5LfxhJ0XAq9vygC8nR3nAWjBwyGc8TrgHwKi4i+HuAgAk28J5c22JgQERE3MR+8pp7YfPDcqs1fOZH1r8oJzVc4COfdOONjEk0tAs5/j6zuAp0ZHcG2mXhMcmE65nNli/y5/uB0qrdFBJYF3MKvjC7RIuW4p+Xaah3aUNXf+A8213CiAbBTRG2gHbhSE75rRscr7P5qRclaTUVf2kCL0he9z1A503Vv5NXZ6dMDubMwx92Bt7EMQYG11LRnd67AOK5h5YR8TSCWlmn3slkTW16TBznFdQB5JqZDxfnfGn9FGMwSRmnJoDCeIsDz0ahjmaSFAzJ1dz2QGvp0NDzXW1YiF74b6ss50RHs6BgDuA9zeAkmpCYkTEE0/KPgm2zCe1g/5JVi3bS5PGTJuAaokIVyFjLU2YWINwloMbvc+YZWeswpXMNI4pZYIvgE90ZYFe17UQhHWb71AbJtzJGOGUKO4JWXcObWxETFOw9mu0o25ElsR9KKBVUEXmZnEaJNiVy+UiKoG59CBRHcj0LG8OMyx/wqwYucl2OCPVionpCbtrFAqPDlxQnpoohqKuESkNTXt53+kdk2QXghm8Mo0D7a8oVUZ2XuXba/oqylo0CDdSuZGOQx814tMxc3QX5GPm4ak5NaD5KOjSpT0+l75T5YYG3q1yfl/ASIccG8YC9HRONSAAAQfAIC8gPTDidJ3QhgGMUj1IH27TlX2JyOdiYbGole1bbqnKVXh8wWBjhRK1oMQAF/mobeZ/bS7LJQI3toXI3cDJb0UtSkgSJUqLZz4CABUYLR5NluTrrqBAKZQXRk4FARHkd+N3g+jJhsrsHcOT7yl8toAbRYh/Hpt/GDoYyQV57aNpYJUDEd1fFSVH0S/LJYlpJR/UiKubfBKQETUs3dSIEEiyUzXulG7vUsDieaqh1iARda/sFa1LRyUeyWOFHgg44WTNcnTovQqnQWGt+5994xoo3pzWWZBf7ELryK3w1nppYIaDrp1bIhEYekkp20Gj1M1/4GRxEm552oBiQ581Ch/hyATj1QnNU0eDP62+sm2RpTle2hWccAtc+7aR9oYCIo6IZ4eqQPqBnyikIlw7X2yxzKowGn8iFrCN8z7ABfl+neZ64zYXOigwidWFWQAiHRdD/uTdCG1wURZuU0Ga3gl2vEpO8wuLQABFT4EyXGlZ+YS6oSJxK3WTvCbt8rYGgRJFyomfMLemvdNgCNXGgeU/d38Xbb3eH/CCebDuwy0RkLkPB8ckC0ro/Bbhx3EVNmEUxOJ9I/pAAOcMkQYTP55mTcAjSqweJvmNnZjZx7ydBux1DUOBHnsnMVC+2F6zUlhasjt5Up1ukj9r1yWMABqN5fQJz4LDdyxdN+LpoUQ/LykZ9zfSJci5dtbOO9+96Hyp+GyK7agCDRmIfZoaS9DYTaohu3tgLv8aMXi/wLXfxFUxZSgDFnXge6dbSUsVKT9FA+xiyX6WkMpt4Ix16DHDUmL/hcVTdeGUFBjpqGTqOhDeZcpb+8kj2KcalmRVhL1IdSnJrHsA/gNogsdoB5YrK3BR5hWZnlNSehR08yKvm3bG4Qsc0Is11+Y6hK1MX9xY03deBezGhHz+37EyiXQC8CjUkopf77YltF/NT0085c0Gg5k0VcrZ13ZJqAiuRVTTHHddkwgAPVEBJYRBH1NF23+GXAV66lVxJBx6j9dhATw+tVEqSmp4sqsN3XDlibW3NQ7LB43A1l4mAyzcL87ymAuuKPyHuoUfWtuZIQkzwaltz2PZ0loszoPY9+DRACZniVi9BtoRgKd98MXy4nBnnLvlSEYPsIzp3C3w+nmC2TOJjT/x2TG1pyplvAya/PFzXMQ7SYEgphbJaJblYH4D4Wb9lIol9D2K7Pudq0tgMBmnjUVEHXHEj+rsEqUUNo/KROGVt5DI6Kb1x1DNIk8l9C+frWlfdCzkMhUNeNpTnu7Vwjc7gFvuEyXex6cm3iBvdJjUuFMKwtl+apAil/OISZtQir9fANqWKS9RFJnjMOmZLR+sgiCzly0Ip2rA7EMrnWr8uJ2MFSjkGSktYxFtBwXFVmjwLCl1JN36bGTEgyrMNAVG916Xa30J8VBnxZ9oJVmK7aaaoWINB6E9NR92g3uVAADIAKKjVsCtXm+OSmo0srV+6i9/dqnWuCUe9vB7Ks0cuU/Xa3dAcFgc+Jcwm/73tlREv74tsS2+O8zrcnUNRWH64lcBnrRmBMk4iMOJwA4Brw0pVuU7hbvlgu2/JL6SMB9Zdd2QsViN/Lx69/2xoelp6hilx2+M+JNqJ/DKmJmu6q5jBfZGgysVewuBmyjViT+oFGsulXIlXndajLk2lCxlIychMauom+tZizK0cH4HZG0FlBYF7QlBkEHEA+oOWG73ZrqB1O/QJ/CNKHQTqkcwvuY4Cdq2ELkvEfOg8AQtCGkTBqStItYBhGzcNK5OfTi8vN3KIDGTrmew7jJulC4n8zRG71JoUTOvz7KhpzPI6ZHlHCd9L3kXWh1rospc40jFULDKhphHJqArp0jJt19VD/+G9eJEGHzMSHcpUNBtoL13qDKAvr/A1ghLxTZISpK1WaQOZlWtrNQOqvJ0BIOOaJSAu/0qSxHGMd04Vn4hrqr7SUrS/nUdBaqVMPlt1oCoxNKLbAhnuV/i0+/lGP7k7pnrQy6tn9QRUuykrbHePZ4JOKI2eV/RkZUf6h3G5jU+eRovlwdxcFtGY4sZ1ROOmK6xpkuVYHmUd0U79zBGOp87jrotwisWvABoauywMA+zvebiyyc7bI0x7Hu6yGpmKTCCU3pjRQigrEx5j8zi3fcU80MW8XoI3Wr9jrJ2E6xyVIYN3QEWL/6Cy79Z25Z8BFMKLnDQHGSP95TWPm4bZgU1KaDES4kcDZddJADDQT+SAfalTuq/z1MMY0ay5MpRaImI3nRCi4j+OJXjE7FdcJuFiOiG1LyLzMNLVjTGU1PaRlmx6ZoiqiSqH1/CxZoEt/XkU/lR+YQyXkXXMAZ6LAiPt2Kqm01QlO1LRfHZsAtjtRhzl9PtOMvYWSenJkGrNAo+L+b3rCsSSd2TMKbA7ZoQoEU7xmGCQL5+sZcILfSex0dBYFFSaRZ1YHYeV76piEjpAc5Z3IPvgestAY8PMymtWMUUtvH1TABOipuDmaGCPcGFMnZeeL5rn7x3kY5fgCmuquERHRG5imNb0cjYxI0VLW7rGoK5JId0iKPBfCp3OgtEbPpx+J4RlrhnMFieIHuWSM1bLrwfkUDMpI7xXeA1CKn/w7SE9pBRvgP0+sY23I/8rtuSfJlUC5cKtgz9NwzMa7Ex2IAZhXc9DjifzKjntuNvCG07GoHVK31sA+jXtzvv7PKFJKl4CiCIGdPCB9spSP2MBW7cclaVyii4raEAxIYmHKZNDrBBa7hPj3NCSRi71DhrUp6/LY/TFX9jZR0ZxFQ4jCqsT/P1eX+6kV40LMCmvMFMFZNzyW1FwnTQHfy3GI/iP//mD6BnYo94mpcMPo1l/jDVJiuzV1+zL2n76fGB0yAaUZzVZA1NduFbB0wjHqyoAtlPxUPulsrKsZnKlmwcCyn1X59l/yhgjOQDITHs8MhLVr1BRiEabOTdXoXDlhqBCr622lnn5/kZpRU3Hj1jBCD1hzD+Rt1uulSquf7HaAh3KmUd+KzlqP7VkHzXuFYT0h002y5ss04fTQrZ3ERKT/iZEAduqhyBZ11OE2hFi94eE5t7i5ty1IY7ofJbTis2IP0BDn+bsQmlnmYpOxekHfd30G8b0/UqTXtbGa+WT/nhh5G2Alh4KSNhfi603kGX6GJHTuUVtOzONrGfvZkGWPa6hSbrvXfVAxZmmk4ogGwJqOLFSEL1c1J73XzRtx0EIv1PzFhresD3M+WNhI82Savcdv8Yoy0oqFIhOmpeb8G2NrClq4J/Ls1l7wKiw8kRI/1oooqr2m8/fCeQ7Gjd+daCujD7ADgD/UIAAAA")'><div class="hero-content"><div class="breadcrumbs" data-en="THE ARCHIVE / CONCEPT SHOP" data-zh="档案 / 周边商店">THE ARCHIVE / CONCEPT SHOP</div><h1 data-en="Titanic keepsakes &amp; collectibles." data-zh="真实泰坦尼克收藏品与周边。">Titanic keepsakes &amp; collectibles.</h1><p data-en="Explore ship models, Belfast souvenirs, maritime prints and Titanic-inspired keepsakes. Add any item to your bag to build your own collection." data-zh="精选真实商家与独立创作者的泰坦尼克纪念品、船模、服饰与海事艺术品。">Explore ship models, Belfast souvenirs, maritime prints and Titanic-inspired keepsakes. Add any item to your bag to build your own collection.</p></div></section>
+
+
+
 <section class="section scroll-depth"><div class="container"><div class="section-head reveal"><div><div class="eyebrow" data-en="THE CONCEPT COLLECTION" data-zh="概念收藏系列">THE CONCEPT COLLECTION</div><h2 data-en="A collection of Titanic keepsakes." data-zh="真实存在的泰坦尼克收藏品。">A collection of Titanic keepsakes.</h2></div></div>
-<p class="shop-concept-note" data-en="Concept showcase only — this is not a live shop; no orders, payments or deliveries are processed. Brands and makers interested in supplying Titanic-inspired products or future collaboration can contact me via the About page." data-zh="本页面仅作概念展示，暂不接受真实订单、付款或配送。商家、品牌及独立创作者如有意提供泰坦尼克主题商品或洽谈合作，欢迎通过「关于我」页面联系我。">Concept showcase only — this is not a live shop; no orders, payments or deliveries are processed. Brands and makers interested in supplying Titanic-inspired products or future collaboration can contact me via the About page.</p><div class="shop-grid"><article class="product real-product reveal delay-1" data-currency="£" data-img="https://wearebornandbred.com/cdn/shop/products/BBChristmas-12_1800x1800.jpg?v=1604776865" data-name="Titanic Hanging Christmas Tree Decoration" data-name-zh="泰坦尼克号木质圣诞挂饰" data-price="12.00" data-product="titanic-item-1"><div class="product-visual real-product-visual"><img alt="Actual Cowfield Design Titanic wooden hanging Christmas decoration" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://wearebornandbred.com/cdn/shop/products/BBChristmas-12_1800x1800.jpg?v=1604776865"/></div><div class="product-info"><h3 data-en="Titanic Hanging Christmas Tree Decoration" data-zh="泰坦尼克号木质圣诞挂饰">Titanic Hanging Christmas Tree Decoration</h3><div class="real-product-price">£12.00</div><p data-en="A hand-painted wooden Titanic keepsake with a red hanging ribbon. A small maritime decoration inspired by the ship." data-zh="手绘木质泰坦尼克号纪念挂饰，搭配红色挂带。适合作为航海主题的小型装饰。">A hand-painted wooden Titanic keepsake with a red hanging ribbon. A small maritime decoration inspired by the ship.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-2" data-currency="£" data-img="https://www.longacres.co.uk/Images/Product/Default/xlarge/rolife-1912-eternal-atlantic-voyager-wooden-puzzle-by-robotime-tgl02.jpg" data-name="Rolife 1912 Eternal Atlantic Voyager Wooden Puzzle (TGL02)" data-name-zh="Rolife 1912 Eternal Atlantic Voyager 泰坦尼克木质船模" data-price="39.99" data-product="titanic-item-2"><div class="product-visual real-product-visual"><img alt="Actual Rolife 1912 Eternal Atlantic Voyager wooden Titanic model kit" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.longacres.co.uk/Images/Product/Default/xlarge/rolife-1912-eternal-atlantic-voyager-wooden-puzzle-by-robotime-tgl02.jpg"/></div><div class="product-info"><h3 data-en="Rolife 1912 Eternal Atlantic Voyager Wooden Puzzle (TGL02)" data-zh="Rolife 1912 Eternal Atlantic Voyager 泰坦尼克木质船模">Rolife 1912 Eternal Atlantic Voyager Wooden Puzzle (TGL02)</h3><div class="real-product-price">£39.99</div><p data-en="A 433-piece wooden construction model inspired by the RMS Titanic, designed as a detailed hands-on building project." data-zh="以 RMS Titanic 为灵感的 433 片木质拼装船模，适合喜欢模型与动手制作的收藏者。">A 433-piece wooden construction model inspired by the RMS Titanic, designed as a detailed hands-on building project.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-3" data-currency="£" data-img="https://shop.titanicattraction.com/cdn/shop/files/built-in-belfast-titanic-metal-oval-magnet.jpg?v=1773247251&amp;width=1445" data-name="Titanic Built in Belfast Metal Magnet" data-name-zh="Titanic Built in Belfast 金属冰箱贴" data-price="4.50" data-product="titanic-item-3"><div class="product-visual real-product-visual"><img alt="Actual Titanic Built in Belfast metal souvenir magnet from Titanic Museum Attraction" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://shop.titanicattraction.com/cdn/shop/files/built-in-belfast-titanic-metal-oval-magnet.jpg?v=1773247251&amp;width=1445"/></div><div class="product-info"><h3 data-en="Titanic Built in Belfast Metal Magnet" data-zh="Titanic Built in Belfast 金属冰箱贴">Titanic Built in Belfast Metal Magnet</h3><div class="real-product-price">£4.50</div><p data-en="A compact metal souvenir magnet featuring a Belfast and Titanic design, made to display on a fridge or magnetic board." data-zh="带有贝尔法斯特与泰坦尼克号主题图案的金属纪念冰箱贴，可装饰冰箱或磁性展示板。">A compact metal souvenir magnet featuring a Belfast and Titanic design, made to display on a fridge or magnetic board.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-1" data-currency="£" data-img="https://images.teepublic.com/derived/production/designs/35182957_0/1664142523/i_m%3Abi_production_blanks_qe3008lhp5hquxmwp4a0_1462829017%2Cc_0_0_470x%2Cs_630%2Cq_90.jpg" data-name="Belfast Titanic T-Shirt" data-name-zh="Belfast Titanic 主题 T 恤" data-price="12.00" data-product="titanic-item-4"><div class="product-visual real-product-visual"><img alt="Actual Belfast Titanic T-shirt design listed on TeePublic" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://images.teepublic.com/derived/production/designs/35182957_0/1664142523/i_m%3Abi_production_blanks_qe3008lhp5hquxmwp4a0_1462829017%2Cc_0_0_470x%2Cs_630%2Cq_90.jpg"/></div><div class="product-info"><h3 data-en="Belfast Titanic T-Shirt" data-zh="Belfast Titanic 主题 T 恤">Belfast Titanic T-Shirt</h3><div class="real-product-price">£12.00</div><p data-en="A cream-colour graphic T-shirt featuring a Titanic and Belfast-inspired design." data-zh="米白色图案 T 恤，采用泰坦尼克号与贝尔法斯特主题设计。">A cream-colour graphic T-shirt featuring a Titanic and Belfast-inspired design.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-2" data-currency="£" data-img="https://i.etsystatic.com/55808393/r/il/dfefb1/8542998218/il_300x300.8542998218_mll6.jpg" data-name="RMS Titanic Poster: Vintage Maritime Wall Art Print" data-name-zh="RMS Titanic 复古海事装饰海报" data-price="7.00" data-product="titanic-item-5"><div class="product-visual real-product-visual"><img alt="Actual RMS Titanic vintage maritime wall art print listed on Etsy" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://i.etsystatic.com/55808393/r/il/dfefb1/8542998218/il_300x300.8542998218_mll6.jpg"/></div><div class="product-info"><h3 data-en="RMS Titanic Poster: Vintage Maritime Wall Art Print" data-zh="RMS Titanic 复古海事装饰海报">RMS Titanic Poster: Vintage Maritime Wall Art Print</h3><div class="real-product-price">£7.00</div><p data-en="A vintage-style maritime wall print celebrating the design and visual legacy of the Titanic." data-zh="复古海事风格装饰画，以泰坦尼克号的船舶设计与视觉记忆为主题。">A vintage-style maritime wall print celebrating the design and visual legacy of the Titanic.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-1" data-currency="£" data-img="https://shop.liverpoolmuseums.org.uk/cdn/shop/products/titanic-resin-model-out-original_2665x.jpg?v=1575976293" data-name="Titanic Resin Replica Ship" data-name-zh="泰坦尼克号树脂船模" data-price="23.50" data-product="titanic-item-6">
+<p class="shop-concept-note" data-en="Concept showcase only — this is not a live shop; no orders, payments or deliveries are processed. Brands and makers interested in supplying Titanic-inspired products or future collaboration can contact me via the About page." data-zh="本页面仅作概念展示，暂不接受真实订单、付款或配送。商家、品牌及独立创作者如有意提供泰坦尼克主题商品或洽谈合作，欢迎通过「关于我」页面联系我。">Concept showcase only — this is not a live shop; no orders, payments or deliveries are processed. Brands and makers interested in supplying Titanic-inspired products or future collaboration can contact me via the About page.</p>
+<div class="lego-feature-section" id="lego-featured-10294">
+  <article class="lego-feature-card product real-product"
+    data-currency="£"
+    data-img="https://www.lego.com/cdn/cs/set/assets/blt6cdf0b53146b5519/10294_Prod.png?dpr=1&amp;fit=bounds&amp;format=jpg&amp;height=1500&amp;quality=80&amp;width=1500"
+    data-name="LEGO® Titanic"
+    data-name-zh="LEGO® 泰坦尼克号"
+    data-price="589.99"
+    data-product="lego-titanic-10294"
+    aria-labelledby="lego-feature-title">
+    <div class="lego-feature-topline">
+      <div>
+        <div class="eyebrow" data-en="FEATURED COLLECTIBLE" data-zh="精选收藏">FEATURED COLLECTIBLE</div>
+        <div class="lego-feature-kicker" data-en="A standout piece in the collection" data-zh="收藏系列中的特别精选">A standout piece in the collection</div>
+      </div>
+      <div class="lego-feature-lockup" aria-label="LEGO brand identification">
+        <span class="lego-logo-wrap" aria-hidden="true">
+          <span class="lego-logo-fallback">LEGO</span>
+          <img src="https://assets.lego.com/logos/v4.10.0/brand-lego.svg"
+               alt="LEGO logo" width="52" height="52" loading="eager" decoding="async"
+               onerror="this.hidden=true">
+        </span>
+        <span class="lego-brand-caption">
+          <strong>LEGO® ICONS</strong>
+          <small data-en="SET 10294" data-zh="套装编号 10294">SET 10294</small>
+        </span>
+      </div>
+    </div>
+
+    <div class="lego-feature-copy">
+      <div class="lego-feature-series">
+        <span>LEGO® ICONS</span>
+        <span class="lego-set-number">10294</span>
+        <span>18+</span>
+      </div>
+      <h2 id="lego-feature-title" data-en="LEGO® Titanic" data-zh="LEGO® 泰坦尼克号">LEGO® Titanic</h2>
+      <p class="lego-feature-subtitle" data-en="A LEGEND REBUILT IN BRICKS" data-zh="以积木重现传奇巨轮">A LEGEND REBUILT IN BRICKS</p>
+      <p class="lego-feature-description"
+         data-en="A 1:200 scale recreation of RMS Titanic, built from 9,090 pieces. The model separates into three sections to reveal the Grand Staircase, first-class dining room, boiler room and passenger spaces. Turn the propellers to see the internal piston engines move."
+         data-zh="这款模型以 1:200 比例重现 RMS Titanic，由 9,090 块积木组成。船体可拆分为三个部分，展示大楼梯、头等舱餐厅、锅炉房及乘客舱室等内部细节；转动螺旋桨，还可带动内部活塞发动机。">A 1:200 scale recreation of RMS Titanic, built from 9,090 pieces. The model separates into three sections to reveal the Grand Staircase, first-class dining room, boiler room and passenger spaces. Turn the propellers to see the internal piston engines move.</p>
+
+      <div class="lego-spec-grid" aria-label="Product specifications">
+        <div class="lego-spec"><strong>9,090</strong><span data-en="Pieces" data-zh="积木颗粒">Pieces</span></div>
+        <div class="lego-spec"><strong>1:200</strong><span data-en="Scale" data-zh="模型比例">Scale</span></div>
+        <div class="lego-spec"><strong>135 cm</strong><span data-en="Length" data-zh="模型长度">Length</span></div>
+        <div class="lego-spec"><strong>18+</strong><span data-en="Recommended age" data-zh="建议年龄">Recommended age</span></div>
+      </div>
+
+      <div class="lego-price-row">
+        <div>
+          <span class="lego-price-label" data-en="LEGO UK displayed price" data-zh="LEGO 英国官网展示价格">LEGO UK displayed price</span>
+          <a class="lego-price-link" href="https://www.lego.com/en-gb/product/lego-titanic-10294" target="_blank" rel="noopener noreferrer" aria-label="View LEGO Titanic 10294 on the official LEGO UK website">
+            <span class="lego-price-value">£589.99</span>
+            <span class="lego-price-link-label" data-en="View on LEGO UK ↗" data-zh="查看 LEGO 英国官网 ↗">View on LEGO UK ↗</span>
+          </a>
+        </div>
+        <div class="lego-price-date"
+             data-en="Checked 16 December 2026<br>Price may change."
+             data-zh="核对日期：2026 年 12 月 16 日<br>价格可能变动。">Checked 16 December 2026<br>Price may change.</div>
+      </div>
+
+      <button class="btn primary add-to-cart lego-add-to-bag"
+              data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button>
+
+      <p class="lego-editorial-note"
+         data-en="Independent product feature for reference only — this page does not sell the set or process orders. LEGO® and the LEGO logo are trademarks of the LEGO Group. This student project is not affiliated with or endorsed by the LEGO Group."
+         data-zh="本页面仅作独立作品中的商品资料展示，不销售该商品，也不处理订单。LEGO® 及 LEGO 标志均为乐高集团的商标。本学生项目与乐高集团不存在官方合作或隶属关系。">Independent product feature for reference only — this page does not sell the set or process orders. LEGO® and the LEGO logo are trademarks of the LEGO Group. This student project is not affiliated with or endorsed by the LEGO Group.</p>
+    </div>
+
+    <div class="lego-feature-gallery" aria-label="LEGO Titanic product image carousel">
+      <figure class="lego-gallery-main">
+        <img class="lego-carousel-image"
+             src="https://www.lego.com/cdn/cs/set/assets/blt6cdf0b53146b5519/10294_Prod.png?dpr=1&amp;fit=bounds&amp;format=jpg&amp;height=1500&amp;quality=80&amp;width=1500"
+             alt="LEGO Titanic 10294 complete model, official product image"
+             loading="lazy" decoding="async"
+             tabindex="0" role="button"
+             aria-haspopup="dialog"
+             aria-label="Enlarge LEGO Titanic product image">
+        <button class="lego-carousel-arrow lego-carousel-prev" type="button" aria-label="Previous LEGO Titanic image">‹</button>
+        <button class="lego-carousel-arrow lego-carousel-next" type="button" aria-label="Next LEGO Titanic image">›</button>
+        <span class="lego-carousel-count" aria-live="polite">1 / 4</span>
+      </figure>
+      <p class="lego-gallery-caption"
+         data-en="View the complete ship and its detailed three-section interior."
+         data-zh="左右切换，查看完整船模与三段式内部结构。">View the complete ship and its detailed three-section interior.</p>
+    </div>
+  </article>
+</div>
+
+<div class="shop-grid"><article class="product real-product reveal delay-1" data-currency="£" data-img="https://wearebornandbred.com/cdn/shop/products/BBChristmas-12_1800x1800.jpg?v=1604776865" data-name="Titanic Hanging Christmas Tree Decoration" data-name-zh="泰坦尼克号木质圣诞挂饰" data-price="12.00" data-product="titanic-item-1"><div class="product-visual real-product-visual"><img alt="Actual Cowfield Design Titanic wooden hanging Christmas decoration" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://wearebornandbred.com/cdn/shop/products/BBChristmas-12_1800x1800.jpg?v=1604776865"/></div><div class="product-info"><h3 data-en="Titanic Hanging Christmas Tree Decoration" data-zh="泰坦尼克号木质圣诞挂饰">Titanic Hanging Christmas Tree Decoration</h3><div class="real-product-price">£12.00</div><p data-en="A hand-painted wooden Titanic keepsake with a red hanging ribbon. A small maritime decoration inspired by the ship." data-zh="手绘木质泰坦尼克号纪念挂饰，搭配红色挂带。适合作为航海主题的小型装饰。">A hand-painted wooden Titanic keepsake with a red hanging ribbon. A small maritime decoration inspired by the ship.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-2" data-currency="£" data-img="https://www.longacres.co.uk/Images/Product/Default/xlarge/rolife-1912-eternal-atlantic-voyager-wooden-puzzle-by-robotime-tgl02.jpg" data-name="Rolife 1912 Eternal Atlantic Voyager Wooden Puzzle (TGL02)" data-name-zh="Rolife 1912 Eternal Atlantic Voyager 泰坦尼克木质船模" data-price="39.99" data-product="titanic-item-2"><div class="product-visual real-product-visual"><img alt="Actual Rolife 1912 Eternal Atlantic Voyager wooden Titanic model kit" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.longacres.co.uk/Images/Product/Default/xlarge/rolife-1912-eternal-atlantic-voyager-wooden-puzzle-by-robotime-tgl02.jpg"/></div><div class="product-info"><h3 data-en="Rolife 1912 Eternal Atlantic Voyager Wooden Puzzle (TGL02)" data-zh="Rolife 1912 Eternal Atlantic Voyager 泰坦尼克木质船模">Rolife 1912 Eternal Atlantic Voyager Wooden Puzzle (TGL02)</h3><div class="real-product-price">£39.99</div><p data-en="A 433-piece wooden construction model inspired by the RMS Titanic, designed as a detailed hands-on building project." data-zh="以 RMS Titanic 为灵感的 433 片木质拼装船模，适合喜欢模型与动手制作的收藏者。">A 433-piece wooden construction model inspired by the RMS Titanic, designed as a detailed hands-on building project.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-3" data-currency="£" data-img="https://shop.titanicattraction.com/cdn/shop/files/built-in-belfast-titanic-metal-oval-magnet.jpg?v=1773247251&amp;width=1445" data-name="Titanic Built in Belfast Metal Magnet" data-name-zh="Titanic Built in Belfast 金属冰箱贴" data-price="4.50" data-product="titanic-item-3"><div class="product-visual real-product-visual"><img alt="Actual Titanic Built in Belfast metal souvenir magnet from Titanic Museum Attraction" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://shop.titanicattraction.com/cdn/shop/files/built-in-belfast-titanic-metal-oval-magnet.jpg?v=1773247251&amp;width=1445"/></div><div class="product-info"><h3 data-en="Titanic Built in Belfast Metal Magnet" data-zh="Titanic Built in Belfast 金属冰箱贴">Titanic Built in Belfast Metal Magnet</h3><div class="real-product-price">£4.50</div><p data-en="A compact metal souvenir magnet featuring a Belfast and Titanic design, made to display on a fridge or magnetic board." data-zh="带有贝尔法斯特与泰坦尼克号主题图案的金属纪念冰箱贴，可装饰冰箱或磁性展示板。">A compact metal souvenir magnet featuring a Belfast and Titanic design, made to display on a fridge or magnetic board.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-1" data-currency="£" data-img="https://images.teepublic.com/derived/production/designs/35182957_0/1664142523/i_m%3Abi_production_blanks_qe3008lhp5hquxmwp4a0_1462829017%2Cc_0_0_470x%2Cs_630%2Cq_90.jpg" data-name="Belfast Titanic T-Shirt" data-name-zh="Belfast Titanic 主题 T 恤" data-price="12.00" data-product="titanic-item-4"><div class="product-visual real-product-visual"><img alt="Actual Belfast Titanic T-shirt design listed on TeePublic" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://images.teepublic.com/derived/production/designs/35182957_0/1664142523/i_m%3Abi_production_blanks_qe3008lhp5hquxmwp4a0_1462829017%2Cc_0_0_470x%2Cs_630%2Cq_90.jpg"/></div><div class="product-info"><h3 data-en="Belfast Titanic T-Shirt" data-zh="Belfast Titanic 主题 T 恤">Belfast Titanic T-Shirt</h3><div class="real-product-price">£12.00</div><p data-en="A cream-colour graphic T-shirt featuring a Titanic and Belfast-inspired design." data-zh="米白色图案 T 恤，采用泰坦尼克号与贝尔法斯特主题设计。">A cream-colour graphic T-shirt featuring a Titanic and Belfast-inspired design.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-2" data-currency="£" data-img="https://i.etsystatic.com/55808393/r/il/dfefb1/8542998218/il_300x300.8542998218_mll6.jpg" data-name="RMS Titanic Poster: Vintage Maritime Wall Art Print" data-name-zh="RMS Titanic 复古海事装饰海报" data-price="7.00" data-product="titanic-item-5"><div class="product-visual real-product-visual"><img alt="Actual RMS Titanic vintage maritime wall art print listed on Etsy" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://i.etsystatic.com/55808393/r/il/dfefb1/8542998218/il_300x300.8542998218_mll6.jpg"/></div><div class="product-info"><h3 data-en="RMS Titanic Poster: Vintage Maritime Wall Art Print" data-zh="RMS Titanic 复古海事装饰海报">RMS Titanic Poster: Vintage Maritime Wall Art Print</h3><div class="real-product-price">£7.00</div><p data-en="A vintage-style maritime wall print celebrating the design and visual legacy of the Titanic." data-zh="复古海事风格装饰画，以泰坦尼克号的船舶设计与视觉记忆为主题。">A vintage-style maritime wall print celebrating the design and visual legacy of the Titanic.</p><button class="btn primary add-to-cart" data-en="Add to bag" data-zh="加入购物袋" type="button">Add to bag</button></div></article><article class="product real-product reveal delay-1" data-currency="£" data-img="https://shop.liverpoolmuseums.org.uk/cdn/shop/products/titanic-resin-model-out-original_2665x.jpg?v=1575976293" data-name="Titanic Resin Replica Ship" data-name-zh="泰坦尼克号树脂船模" data-price="23.50" data-product="titanic-item-6">
 <div class="product-visual real-product-visual">
 <img alt="Titanic resin replica ship displayed on a black stand" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://shop.liverpoolmuseums.org.uk/cdn/shop/products/titanic-resin-model-out-original_2665x.jpg?v=1575976293"/>
 </div>
@@ -2252,7 +3588,7 @@ header.site-header {
   <div class="about-podcast-heading">
     <div class="eyebrow" data-en="A PERSONAL INTRODUCTION · PODCAST" data-zh="个人介绍 · 播客">A PERSONAL INTRODUCTION · PODCAST</div>
     <h3 data-en="Listen to my story." data-zh="听听我的故事。">Listen to my story.</h3>
-    <p data-en="Two short introductions to my background and creative interests." data-zh="通过两段自我介绍，了解我的个人经历与创作兴趣。">Two short introductions to my background and creative interests.</p>
+    <p data-en="Two introductions are available below: one in Chinese and one in English." data-zh="下方分别是中文版与英文版的两段自我介绍。">Two introductions are available below: one in Chinese and one in English.</p>
   </div>
   <div class="about-podcast-grid">
     <div class="journey-audio-card about-podcast-card">
@@ -2321,6 +3657,39 @@ header.site-header {
 <article class="process-step reveal delay-2"><b>03</b><h3 data-en="Publish &amp; connect" data-zh="发布与连接">Publish &amp; connect</h3><p data-en="I test the site on desktop and mobile, check the navigation, controls, audio and video, and revise anything that interrupts the experience. Before publishing, I review the content and prepare the pages and media for the hosting platform." data-zh="我会在电脑和手机上测试网站，检查导航、按钮、音频和视频，并修正影响浏览体验的细节。发布前，再次检查内容，并为网站托管平台整理页面与媒体文件。">I test the site on desktop and mobile, check the navigation, controls, audio and video, and revise anything that interrupts the experience. Before publishing, I review the content and prepare the pages and media for the hosting platform.</p></article>
 </div>
 </div>
+</section>
+
+<section class="section compact about-contact-section" aria-labelledby="aboutContactTitle">
+  <div class="container">
+    <div class="about-contact-panel glass">
+      <div class="about-contact-heading">
+        <div class="eyebrow" data-en="CONTACT / FIND ME ONLINE" data-zh="联系方式 / 社交平台">CONTACT / FIND ME ONLINE</div>
+        <h2 id="aboutContactTitle" data-en="Let’s keep in touch." data-zh="欢迎与我联系。">Let’s keep in touch.</h2>
+        <p data-en="For questions, creative collaborations or conversations about this project, you can reach me by email or through the platforms below." data-zh="如有问题、创作合作或项目交流，欢迎通过邮箱或以下社交平台与我联系。">For questions, creative collaborations or conversations about this project, you can reach me by email or through the platforms below.</p>
+      </div>
+      <div class="about-contact-details">
+        <a class="about-contact-detail" href="mailto:dmup2995303@gmail.com" aria-label="Email dmup2995303@gmail.com">
+          <span class="about-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="about-contact-copy"><span class="about-contact-label" data-en="EMAIL" data-zh="电子邮箱">EMAIL</span><strong>dmup2995303@gmail.com</strong></span>
+          <span class="about-contact-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="about-contact-detail" href="https://www.linkedin.com/in/yihan-weng" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+          <span class="about-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8.5H2.8V21H5V8.5ZM3.9 6.8a1.45 1.45 0 1 0 0-2.9 1.45 1.45 0 0 0 0 2.9ZM21.2 13.8c0-3.75-2-5.5-4.65-5.5a4 4 0 0 0-3.6 1.95V8.5h-2.2V21h2.2v-6.2c0-1.65.3-3.25 2.35-3.25 2.02 0 2.05 1.9 2.05 3.36V21h2.2l-.35-7.2Z" fill="currentColor"/></svg></span>
+          <span class="about-contact-copy"><span class="about-contact-label" data-en="LINKEDIN" data-zh="领英">LINKEDIN</span><strong>linkedin.com/in/yihan-weng</strong></span>
+          <span class="about-contact-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="about-contact-social-heading" data-en="FOLLOW / CONNECT" data-zh="社交平台">FOLLOW / CONNECT</div>
+      <div class="about-contact-socials" aria-label="Social media platforms">
+        <a aria-label="TikTok" class="creator-contact-social" href="https://www.tiktok.com/@titanic_beyondtheocean" rel="noopener noreferrer" target="_blank" title="TikTok"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.3-4.1v3a1.3 1.3 0 1 0 .4 1V3h2.9c.2 2.1 1.4 3.7 3.2 4.4v3.1A8.2 8.2 0 0 1 14 8.8" fill="currentColor"></path></svg><span>TikTok</span></a>
+<a aria-label="Instagram" class="creator-contact-social" href="https://www.instagram.com/dmup2995303/" rel="noopener noreferrer" target="_blank" title="Instagram"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="18" rx="5" stroke="currentColor" stroke-width="1.8" width="18" x="3" y="3"></rect><circle cx="12" cy="12" fill="none" r="4" stroke="currentColor" stroke-width="1.8"></circle><circle cx="17.5" cy="6.7" fill="currentColor" r="1.2"></circle></svg><span>Instagram</span></a>
+<a aria-label="X" class="creator-contact-social" href="https://x.com/Titanic_BtO" rel="noopener noreferrer" target="_blank" title="X"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 3h4.4l11.6 18h-4.4L4 3Zm0 18 7-8.2m2-2.4L20 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg><span>X</span></a>
+<a aria-label="YouTube" class="creator-contact-social" href="https://www.youtube.com/@Titanic_BeyondtheOcean" rel="noopener noreferrer" target="_blank" title="YouTube"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M23.2 7a3 3 0 0 0-2.1-2.1C19.2 4.4 12 4.4 12 4.4s-7.2 0-9.1.5A3 3 0 0 0 .8 7 31 31 0 0 0 .3 12a31 31 0 0 0 .5 5 3 3 0 0 0 2.1 2.1c1.9.5 9.1.5 9.1.5s7.2 0 9.1-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5 31 31 0 0 0-.5-5ZM9.7 15.5v-7l6.1 3.5-6.1 3.5Z" fill="currentColor"></path></svg><span>YouTube</span></a>
+<a aria-label="Spotify" class="creator-contact-social" href="https://creators.spotify.com/pod/show/7JGkdTMXFx8esMRXn3GTN7/episodes" rel="noopener noreferrer" target="_blank" title="Spotify"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9.3" stroke="currentColor" stroke-width="1.8"></circle><path d="M6.5 9.2c3.8-1.1 7.9-.7 11.1 1.2M7.3 12.4c3.1-.8 6.6-.5 9.3 1M8.1 15.4c2.4-.6 4.9-.3 7 .8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg><span>Spotify</span></a>
+<a aria-label="SoundCloud" class="creator-contact-social" href="https://on.soundcloud.com/PMDGgwxT0FrqERsSD5" rel="noopener noreferrer" target="_blank" title="SoundCloud"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 14.2v3M6 11v6.2M9 8v9.2M12 6v11.2M15 10.2a4.2 4.2 0 0 1 6 3.8 3.1 3.1 0 0 1-3.1 3.1H3.5a2.5 2.5 0 0 1-.5-4.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg><span>SoundCloud</span></a>
+      </div>
+    </div>
+  </div>
 </section>
 </section>
 </main>
@@ -3787,6 +5156,138 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
 
 
 
+
+
+<script id="tbo-v64-lego-gallery-and-lightbox">
+(() => {
+  const root = document.getElementById('lego-featured-10294');
+  if (!root) return;
+
+  const image = root.querySelector('.lego-carousel-image');
+  const count = root.querySelector('.lego-carousel-count');
+  const caption = root.querySelector('.lego-gallery-caption');
+  const previous = root.querySelector('.lego-carousel-prev');
+  const next = root.querySelector('.lego-carousel-next');
+  if (!image || !previous || !next) return;
+
+  // Official LEGO product gallery images. The image frame uses object-fit: contain,
+  // so every complete image remains visible without cropping.
+  const slides = [
+    {
+      src: 'https://www.lego.com/cdn/cs/set/assets/blt6cdf0b53146b5519/10294_Prod.png?dpr=1&fit=bounds&format=jpg&height=1500&quality=80&width=1500',
+      alt: 'LEGO Titanic 10294 complete assembled model',
+      en: 'Complete 1:200 scale ship model.',
+      zh: '完整的 1:200 比例泰坦尼克号船模。'
+    },
+    {
+      src: 'https://www.lego.com/cdn/cs/set/assets/blt4970f39471f38330/10294_alt1.jpg',
+      alt: 'LEGO Titanic 10294 official product box and model',
+      en: 'The official set box and completed model.',
+      zh: '官方套装包装与完成后的船模。'
+    },
+    {
+      src: 'https://www.lego.com/cdn/cs/set/assets/blt9fa507f7eabe09d5/10294_alt11.png',
+      alt: 'LEGO Titanic 10294 three-section interior cross-section',
+      en: 'A detailed view of the three-section interior.',
+      zh: '三段式船体内部结构的细节展示。'
+    },
+    {
+      src: 'https://www.lego.com/cdn/cs/set/assets/blte957e68c74be55ab/10294_alt25.jpg',
+      alt: 'LEGO Titanic 10294 model displayed on a table',
+      en: 'The completed model displayed in a room.',
+      zh: '在室内展示的完整泰坦尼克号模型。'
+    }
+  ];
+
+  let active = 0;
+  let lastFocused = null;
+  const lang = () => document.documentElement.lang.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+
+  // Build an accessible, page-local lightbox. It does not navigate away from the shop.
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lego-image-lightbox';
+  lightbox.hidden = true;
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.setAttribute('aria-label', 'LEGO Titanic image viewer');
+  lightbox.innerHTML = `
+    <div class="lego-lightbox-panel">
+      <button class="lego-lightbox-close" type="button" aria-label="Close enlarged image">×</button>
+      <button class="lego-lightbox-prev" type="button" aria-label="Previous image">‹</button>
+      <img class="lego-lightbox-image" alt="">
+      <button class="lego-lightbox-next" type="button" aria-label="Next image">›</button>
+      <div class="lego-lightbox-caption" aria-live="polite"></div>
+    </div>`;
+  document.body.appendChild(lightbox);
+
+  const lightboxImage = lightbox.querySelector('.lego-lightbox-image');
+  const lightboxCaption = lightbox.querySelector('.lego-lightbox-caption');
+  const closeButton = lightbox.querySelector('.lego-lightbox-close');
+  const lightboxPrev = lightbox.querySelector('.lego-lightbox-prev');
+  const lightboxNext = lightbox.querySelector('.lego-lightbox-next');
+
+  const updateImage = () => {
+    const slide = slides[active];
+    image.src = slide.src;
+    image.alt = slide.alt;
+    image.setAttribute('aria-label', `${lang() === 'zh' ? '放大图片' : 'Enlarge image'}: ${slide.alt}`);
+    if (count) count.textContent = `${active + 1} / ${slides.length}`;
+    if (caption) caption.textContent = slide[lang()];
+    if (!lightbox.hidden) {
+      lightboxImage.src = slide.src;
+      lightboxImage.alt = slide.alt;
+      lightboxCaption.textContent = `${active + 1} / ${slides.length} · ${slide[lang()]}`;
+    }
+  };
+
+  const show = (index) => {
+    active = (index + slides.length) % slides.length;
+    updateImage();
+  };
+
+  const openLightbox = () => {
+    lastFocused = document.activeElement;
+    lightbox.hidden = false;
+    document.body.classList.add('lego-lightbox-open');
+    updateImage();
+    closeButton.focus();
+  };
+
+  const closeLightbox = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove('lego-lightbox-open');
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  };
+
+  previous.addEventListener('click', () => show(active - 1));
+  next.addEventListener('click', () => show(active + 1));
+  image.addEventListener('click', openLightbox);
+  image.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openLightbox();
+    }
+  });
+
+  closeButton.addEventListener('click', closeLightbox);
+  lightboxPrev.addEventListener('click', () => show(active - 1));
+  lightboxNext.addEventListener('click', () => show(active + 1));
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (lightbox.hidden) return;
+    if (event.key === 'Escape') closeLightbox();
+    else if (event.key === 'ArrowLeft') show(active - 1);
+    else if (event.key === 'ArrowRight') show(active + 1);
+  });
+
+  window.addEventListener('tbo:language', updateImage);
+  show(0);
+})();
+</script>
 
 </body>
 </html>
