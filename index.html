@@ -6616,6 +6616,7 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
 
 <script id="tbo-v64-lego-gallery-and-lightbox">
 (() => {
+  'use strict';
   const root = document.getElementById('lego-featured-10294');
   if (!root) return;
 
@@ -6654,10 +6655,41 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
   ];
 
   let active = 0;
+  let renderToken = 0;
   let lastFocused = null;
   let savedScrollX = 0;
   let savedScrollY = 0;
   const lang = () => document.documentElement.lang.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+
+  // Warm every gallery image before the visitor uses the arrows. A browser keeps
+  // the decoded Image objects in memory, so the next slide can be swapped directly
+  // instead of showing the first slide while the second one is still downloading.
+  const preloadCache = new Map();
+  const preloadSlide = (src) => {
+    if (preloadCache.has(src)) return preloadCache.get(src);
+    const probe = new Image();
+    probe.decoding = 'async';
+    const entry = { status: 'loading', promise: null, image: probe };
+    entry.promise = new Promise(resolve => {
+      let settled = false;
+      const finish = ok => {
+        if (settled) return;
+        settled = true;
+        entry.status = ok ? 'loaded' : 'failed';
+        resolve(ok);
+      };
+      probe.onload = () => {
+        const decoded = typeof probe.decode === 'function' ? probe.decode().catch(() => {}) : Promise.resolve();
+        decoded.then(() => finish(probe.naturalWidth > 0));
+      };
+      probe.onerror = () => finish(false);
+      probe.src = src;
+      if (probe.complete && probe.naturalWidth > 0) Promise.resolve().then(() => finish(true));
+    });
+    preloadCache.set(src, entry);
+    return entry;
+  };
+  slides.forEach(slide => preloadSlide(slide.src));
 
   const lightbox = document.createElement('div');
   lightbox.className = 'lego-image-lightbox';
@@ -6681,24 +6713,50 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
   const lightboxPrev = lightbox.querySelector('.lego-lightbox-prev');
   const lightboxNext = lightbox.querySelector('.lego-lightbox-next');
 
-  const updateImage = () => {
+  const updateText = () => {
     const slide = slides[active];
-    image.classList.toggle('lego-carousel-image-primary', active === 0);
-    image.src = slide.src;
     image.alt = slide.alt;
     image.setAttribute('aria-label', `${lang() === 'zh' ? '放大图片' : 'Enlarge image'}: ${slide.alt}`);
     if (count) count.textContent = `${active + 1} / ${slides.length}`;
     if (caption) caption.textContent = slide[lang()];
     if (!lightbox.hidden) {
-      lightboxImage.src = slide.src;
       lightboxImage.alt = slide.alt;
       lightboxCaption.textContent = `${active + 1} / ${slides.length} · ${slide[lang()]}`;
     }
   };
 
+  const setTargetImage = (target, slide, token) => {
+    if (!target) return;
+    const current = target.getAttribute('src') || '';
+    if (current === slide.src && target.complete && target.naturalWidth > 0) {
+      target.classList.remove('lego-carousel-image-loading');
+      return;
+    }
+    const entry = preloadSlide(slide.src);
+    const commit = () => {
+      if (token !== renderToken) return;
+      target.src = slide.src;
+      target.alt = slide.alt;
+      target.classList.remove('lego-carousel-image-loading');
+    };
+    if (entry.status === 'loaded') {
+      commit();
+      return;
+    }
+    // Never leave the previous slide visible under the new slide's caption.
+    // The neutral frame remains in place until the requested image is decoded.
+    if (target === image) target.classList.add('lego-carousel-image-loading');
+    entry.promise.then(() => commit());
+  };
+
   const show = (index) => {
     active = (index + slides.length) % slides.length;
-    updateImage();
+    const token = ++renderToken;
+    const slide = slides[active];
+    image.classList.toggle('lego-carousel-image-primary', active === 0);
+    updateText();
+    setTargetImage(image, slide, token);
+    if (!lightbox.hidden) setTargetImage(lightboxImage, slide, token);
   };
 
   const focusWithoutScrolling = (element) => {
@@ -6706,7 +6764,6 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
     try {
       element.focus({ preventScroll: true });
     } catch (_) {
-      // Older engines without preventScroll are not allowed to leave the page displaced.
       const savedX = window.scrollX;
       const savedY = window.scrollY;
       element.focus();
@@ -6722,9 +6779,6 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
     }
   };
 
-  // Keep the document in normal flow. Save the current page position and stop
-  // background scrolling at the document capture phase while the image viewer is open.
-  // Ctrl+wheel is left alone so browser pinch-zoom remains available.
   const preventBackgroundScroll = (event) => {
     if (lightbox.hidden) return;
     if (event.type === 'wheel' && event.ctrlKey) return;
@@ -6738,8 +6792,6 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
     const root = document.documentElement;
     const prior = root.style.getPropertyValue('scroll-behavior');
     const priority = root.style.getPropertyPriority('scroll-behavior');
-    // The site uses smooth scrolling globally. Temporarily disable it so closing
-    // the viewer never triggers a long animated catch-up scroll.
     root.style.setProperty('scroll-behavior', 'auto', 'important');
     window.scrollTo(savedScrollX, savedScrollY);
     requestAnimationFrame(() => {
@@ -6754,7 +6806,9 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
     savedScrollY = window.scrollY;
     lastFocused = document.activeElement;
     lightbox.hidden = false;
-    updateImage();
+    const slide = slides[active];
+    updateText();
+    setTargetImage(lightboxImage, slide, renderToken);
     focusWithoutScrolling(closeButton);
   };
 
@@ -6770,21 +6824,20 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
   previous.addEventListener('click', () => show(active - 1));
   next.addEventListener('click', () => show(active + 1));
   image.addEventListener('click', openLightbox);
-  image.addEventListener('keydown', (event) => {
+  image.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       openLightbox();
     }
   });
-
   closeButton.addEventListener('click', closeLightbox);
   lightboxPrev.addEventListener('click', () => show(active - 1));
   lightboxNext.addEventListener('click', () => show(active + 1));
-  lightbox.addEventListener('click', (event) => {
+  lightbox.addEventListener('click', event => {
     if (event.target === lightbox) closeLightbox();
   });
 
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener('keydown', event => {
     if (lightbox.hidden) return;
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -6800,7 +6853,7 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
     }
   });
 
-  window.addEventListener('tbo:language', updateImage);
+  window.addEventListener('tbo:language', updateText);
   show(0);
 })();
 </script>
@@ -7424,5 +7477,171 @@ AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEABBx8bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAA
   #page-characters .character-open-btn::after {transition:none!important;}
 }
 </style>
+<style id="v83-targeted-character-mobile-language-about-fixes">
+/* Put every cast-card detail cue on the same bottom-right baseline within each grid row. */
+#page-characters .support-grid {
+  align-items: stretch !important;
+}
+#page-characters .support-grid > .support-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  height: 100% !important;
+  min-height: 100% !important;
+}
+#page-characters .support-grid > .support-card > p {
+  margin-bottom: 0 !important;
+}
+#page-characters .support-grid > .support-card > .character-open-btn {
+  align-self: flex-end !important;
+  margin: auto 0 0 auto !important;
+}
+#page-characters .character-feature .character-open-btn {
+  align-self: flex-end !important;
+  margin-left: auto !important;
+}
+
+/* Jack and Rose: keep the image hover interaction on the image only.
+   Hovering their text or copy must not lift or outline the whole feature. */
+@media (hover:hover) and (pointer:fine) {
+  #page-characters .character-feature:hover {
+    transform: none !important;
+    border-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #page-characters .character-feature:hover .image-frame img {
+    transform: none !important;
+  }
+  #page-characters .character-feature .image-frame {
+    transition: border-color .28s ease, box-shadow .28s ease !important;
+  }
+  #page-characters .character-feature .image-frame:hover {
+    border-color: rgba(216,184,135,.62) !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,.26), 0 0 22px rgba(216,184,135,.08) !important;
+  }
+  #page-characters .character-feature .image-frame:hover img {
+    transform: scale(1.045) !important;
+  }
+}
+
+/* Three story cards: one full-width card per row on mobile. */
+@media (max-width:720px) {
+  #tbo-history-archive .tbo-v74-grid-stories {
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-auto-flow: row !important;
+    gap: 16px !important;
+  }
+  #tbo-history-archive .tbo-v74-grid-stories > .tbo-v74-card {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Match the About cover frame to the compact mobile page-hero height used elsewhere. */
+@media (max-width:820px) {
+  #page-about > .page-hero.about-hero {
+    height: 292px !important;
+    min-height: 292px !important;
+    max-height: 292px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background-position: center 42% !important;
+  }
+  #page-about > .page-hero.about-hero > .page-hero-content {
+    position: absolute !important;
+    top: auto !important;
+    left: 20px !important;
+    right: 20px !important;
+    bottom: 17px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+/* While a requested LEGO slide is still decoding, never leave the old slide visible
+   beneath the new caption/count. The neutral image frame remains in place. */
+#page-shop #lego-featured-10294 .lego-carousel-image {
+  transition: opacity .14s ease, filter .22s ease, transform .28s ease !important;
+}
+#page-shop #lego-featured-10294 .lego-carousel-image.lego-carousel-image-loading {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.lego-lightbox-image.lego-carousel-image-loading {
+  opacity: 0 !important;
+}
+</style>
+<script id="v83-stable-language-switch-scroll">
+(() => {
+  'use strict';
+  const button = document.getElementById('languageToggle');
+  if (!button) return;
+  const anchorSelector = '.page-hero,.section,section,.support-card,.editorial-card,.tbo-v74-card,.character-feature,.interaction-panel,.media-card,.product,.container';
+
+  let spacer = null;
+  const getSpacer = () => {
+    if (spacer && spacer.isConnected) return spacer;
+    spacer = document.createElement('div');
+    spacer.id = 'tbo-language-scroll-spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    spacer.style.cssText = 'display:block;width:1px;height:0;min-height:0;margin:0;padding:0;border:0;pointer-events:none;';
+    document.body.appendChild(spacer);
+    return spacer;
+  };
+
+  document.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || !target.closest('#languageToggle')) return;
+
+    const route = document.querySelector('.route-page.is-active') || document.body;
+    const x = Math.max(8, Math.min(window.innerWidth - 8, Math.round(window.innerWidth * .48)));
+    const y = Math.max(110, Math.min(window.innerHeight - 32, Math.round(window.innerHeight * .43)));
+    const probe = document.elementsFromPoint(x, y).find(node => route.contains(node) && node !== route);
+    const candidate = probe && probe.closest(anchorSelector);
+    const anchor = candidate && route.contains(candidate) ? candidate : (probe || route);
+    const beforeTop = anchor.getBoundingClientRect().top;
+    const beforeX = window.scrollX;
+    const beforeY = window.scrollY;
+    const root = document.documentElement;
+    const body = document.body;
+    const oldRootAnchor = root.style.getPropertyValue('overflow-anchor');
+    const oldRootPriority = root.style.getPropertyPriority('overflow-anchor');
+    const oldBodyAnchor = body.style.getPropertyValue('overflow-anchor');
+    const oldBodyPriority = body.style.getPropertyPriority('overflow-anchor');
+    const oldScrollBehavior = root.style.getPropertyValue('scroll-behavior');
+    const oldScrollPriority = root.style.getPropertyPriority('scroll-behavior');
+
+    root.style.setProperty('overflow-anchor', 'none', 'important');
+    body.style.setProperty('overflow-anchor', 'none', 'important');
+    root.style.setProperty('scroll-behavior', 'auto', 'important');
+
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const movedBy = anchor.isConnected ? anchor.getBoundingClientRect().top - beforeTop : 0;
+      const desiredY = Math.max(0, beforeY + (Number.isFinite(movedBy) ? movedBy : 0));
+      const tail = getSpacer();
+
+      // If the translated page becomes shorter near its bottom, a temporary
+      // empty tail preserves enough scroll range to keep the visible section
+      // in place. It contains no content and is recalculated on each toggle.
+      tail.style.height = '0px';
+      const naturalMax = Math.max(0, root.scrollHeight - window.innerHeight);
+      tail.style.height = `${Math.max(0, desiredY - naturalMax)}px`;
+      window.scrollTo(beforeX, desiredY);
+
+      requestAnimationFrame(() => {
+        if (oldRootAnchor) root.style.setProperty('overflow-anchor', oldRootAnchor, oldRootPriority);
+        else root.style.removeProperty('overflow-anchor');
+        if (oldBodyAnchor) body.style.setProperty('overflow-anchor', oldBodyAnchor, oldBodyPriority);
+        else body.style.removeProperty('overflow-anchor');
+        if (oldScrollBehavior) root.style.setProperty('scroll-behavior', oldScrollBehavior, oldScrollPriority);
+        else root.style.removeProperty('scroll-behavior');
+      });
+    }));
+  }, true);
+})();
+</script>
 </body>
 </html>
