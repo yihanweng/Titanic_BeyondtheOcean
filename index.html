@@ -4810,6 +4810,26 @@ body.tbo-ha-dialog-open { overflow: hidden !important; }
     width:min(100%,310px)!important;
   }
 }
+
+
+/* Small centring refinement for the sinking reconstruction feature only. */
+@media(min-width:701px){
+  #page-film #media .tbo-media-sinking-feature .tbo-sinking-reconstruction-copy{
+    margin-left:clamp(10px,1.15vw,16px)!important;
+  }
+  #page-film #media .tbo-media-sinking-feature .tbo-sinking-reconstruction-player{
+    justify-self:center!important;
+    transform:translateX(-8px)!important;
+  }
+}
+@media(max-width:700px){
+  #page-film #media .tbo-media-sinking-feature .tbo-sinking-reconstruction-copy{
+    margin-left:0!important;
+  }
+  #page-film #media .tbo-media-sinking-feature .tbo-sinking-reconstruction-player{
+    transform:none!important;
+  }
+}
 </style>
 
 </head>
@@ -4867,12 +4887,12 @@ body.tbo-ha-dialog-open { overflow: hidden !important; }
 
 
 
-<section class="section scroll-depth" id="media"><div class="container"><div class="section-head reveal"><div><div class="eyebrow" data-en="WATCH &amp; LISTEN" data-zh="观看与聆听">WATCH &amp; LISTEN</div><h2 data-en="Selected scenes &amp; media." data-zh="精彩片段与媒体内容。">Selected scenes &amp; media.</h2></div><p data-en="Explore a visual reconstruction of Titanic’s sinking, followed by three selected film clips and edited scenes." data-zh="先观看泰坦尼克号沉没过程的影像还原，再欣赏三段精选电影片段与剪辑作品。">Explore a visual reconstruction of Titanic’s sinking, followed by three selected film clips and edited scenes.</p></div>
+<section class="section scroll-depth" id="media"><div class="container"><div class="section-head reveal"><div><div class="eyebrow" data-en="WATCH &amp; LISTEN" data-zh="观看与聆听">WATCH &amp; LISTEN</div><h2 data-en="Selected scenes &amp; media." data-zh="精彩片段与媒体内容。">Selected scenes &amp; media.</h2></div><p data-en="Explore a visual reconstruction of Titanic’s sinking, followed by four selected film clips and edited scenes." data-zh="先观看泰坦尼克号沉没过程的影像还原，再欣赏四段精选电影片段与剪辑作品。">Explore a visual reconstruction of Titanic’s sinking, followed by four selected film clips and edited scenes.</p></div>
 <div class="tbo-sinking-reconstruction-panel glass tbo-media-sinking-feature">
   <div class="tbo-sinking-reconstruction-copy reveal">
     <div class="eyebrow" data-en="THE FINAL HOURS · VISUAL RECONSTRUCTION" data-zh="最后时刻 · 影像还原">THE FINAL HOURS · VISUAL RECONSTRUCTION</div>
     <h2 data-en="The sinking, reconstructed." data-zh="泰坦尼克号沉没过程还原。">The sinking, reconstructed.</h2>
-    <p data-en="Watch a visual reconstruction of Titanic’s sinking, then explore the three selected film clips and edited scenes below." data-zh="先观看泰坦尼克号沉没过程的影像还原，再继续欣赏下方三段精选电影片段与剪辑作品。">Watch a visual reconstruction of Titanic’s sinking, then explore the three selected film clips and edited scenes below.</p>
+    <p data-en="Watch a visual reconstruction of Titanic’s sinking, then explore the four selected film clips and edited scenes below." data-zh="先观看泰坦尼克号沉没过程的影像还原，再继续欣赏下方四段精选电影片段与剪辑作品。">Watch a visual reconstruction of Titanic’s sinking, then explore the four selected film clips and edited scenes below.</p>
     <p class="tbo-sinking-reconstruction-note" data-en="A modern reconstruction for explanation, not original footage from 1912." data-zh="本视频为现代制作的过程还原，并非 1912 年的现场影像。">A modern reconstruction for explanation, not original footage from 1912.</p>
     <a class="text-link" href="https://www.youtube.com/shorts/Z7Muw1wkTHY" target="_blank" rel="noopener noreferrer" data-en="Watch on YouTube ↗" data-zh="在 YouTube 上观看 ↗">Watch on YouTube ↗</a>
   </div>
@@ -4897,19 +4917,19 @@ body.tbo-ha-dialog-open { overflow: hidden !important; }
     <span class="pill">YouTube</span>
   </div>
   <div class="embed-slot tbo-youtube-slot" aria-label="Titanic: Beyond the Ocean | A Cinematic Tribute">
-    <iframe src="https://www.youtube.com/embed/4nFx2ad_xUM?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Titanic: Beyond the Ocean | A Cinematic Tribute" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/uIVfktnyqFs?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Titanic: Beyond the Ocean | A Cinematic Tribute" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </article>
 <article class="media-card reveal delay-1 tbo-film-highlight-card">
   <div class="media-top">
     <div>
       <div class="meta" data-en="FILM HIGHLIGHT 02" data-zh="电影精彩片段 02">FILM HIGHLIGHT 02</div>
-      <h3 data-en="TITANIC | EPIC CINEMATIC EDIT" data-zh="TITANIC | EPIC CINEMATIC EDIT">TITANIC | EPIC CINEMATIC EDIT</h3>
+      <h3 data-en="Titanic: Beyond the Ocean | Epic Cinematic Edit" data-zh="Titanic: Beyond the Ocean | Epic Cinematic Edit">Titanic: Beyond the Ocean | Epic Cinematic Edit</h3>
     </div>
     <span class="pill">YouTube</span>
   </div>
-  <div class="embed-slot tbo-youtube-slot" aria-label="TITANIC | EPIC CINEMATIC EDIT">
-    <iframe src="https://www.youtube.com/embed/j2fda8ftB6o?rel=0&amp;modestbranding=1&amp;playsinline=1" title="TITANIC | EPIC CINEMATIC EDIT" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <div class="embed-slot tbo-youtube-slot" aria-label="Titanic: Beyond the Ocean | Epic Cinematic Edit">
+    <iframe src="https://www.youtube.com/embed/bcEF5b70MvE?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Titanic: Beyond the Ocean | Epic Cinematic Edit" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </article>
 <article class="media-card reveal tbo-film-highlight-card">
@@ -4921,7 +4941,7 @@ body.tbo-ha-dialog-open { overflow: hidden !important; }
     <span class="pill">YouTube</span>
   </div>
   <div class="embed-slot tbo-youtube-slot" aria-label="The Moment We Learned to Fly | Titanic">
-    <iframe src="https://www.youtube.com/embed/uIVfktnyqFs?rel=0&amp;modestbranding=1&amp;playsinline=1" title="The Moment We Learned to Fly | Titanic" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/4nFx2ad_xUM?rel=0&amp;modestbranding=1&amp;playsinline=1" title="The Moment We Learned to Fly | Titanic" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </article>
 <article class="media-card reveal delay-1 tbo-film-highlight-card">
@@ -4933,7 +4953,7 @@ body.tbo-ha-dialog-open { overflow: hidden !important; }
     <span class="pill">YouTube</span>
   </div>
   <div class="embed-slot tbo-youtube-slot" aria-label="The Moment Before Goodbye | Titanic">
-    <iframe src="https://www.youtube.com/embed/bcEF5b70MvE?rel=0&amp;modestbranding=1&amp;playsinline=1" title="The Moment Before Goodbye | Titanic" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/j2fda8ftB6o?rel=0&amp;modestbranding=1&amp;playsinline=1" title="The Moment Before Goodbye | Titanic" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </article>
 </div></div></section>
